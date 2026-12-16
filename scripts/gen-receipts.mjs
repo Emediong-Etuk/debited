@@ -39,16 +39,16 @@ function receipt(i) {
   const fg = dark ? '#e9ecf5' : '#1d2333';
   const bg = dark ? '#151a26' : '#ffffff';
   const html = `<!doctype html><meta charset="utf-8"><body style="margin:0;background:${bg};color:${fg};font-family:${font};font-size:${size}px;width:${width}px">
-<div style="position:relative;padding:22px 18px">
+<div style="position:relative;padding:22px 18px;overflow:hidden">
 <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:700;opacity:.08;transform:rotate(-24deg)">SAMPLE</div>
 <div style="font-weight:700;font-size:${size + 4}px;margin-bottom:4px">Transfer receipt</div>
 <div style="opacity:.75;margin-bottom:16px">SAMPLE · generated for testing</div>
 <div style="font-size:${size + 10}px;font-weight:700;margin-bottom:14px">₦${amount}.00</div>
-<table style="width:100%;border-collapse:collapse;font-size:${size}px">
+<table style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:${size}px"><col style="width:34%"><col>
 <tr><td style="padding:6px 0;opacity:.75">Status</td><td style="text-align:right">Successful</td></tr>
 <tr><td style="padding:6px 0;opacity:.75">Date</td><td style="text-align:right">${d} ${MONTHS[mo - 1]} ${y}, ${p2(h)}:${p2(mi)}:${p2(s)}</td></tr>
 <tr><td style="padding:6px 0;opacity:.75">Recipient</td><td style="text-align:right">SAMPLE RECIPIENT</td></tr>
-${decoy ? `<tr><td style="padding:6px 0;opacity:.75">Transaction No.</td><td style="text-align:right">${digits(4)}${String(y).slice(2)}${digits(24)}</td></tr>` : ''}
+${decoy ? `<tr><td style="padding:6px 0;opacity:.75">Transaction No.</td><td style="text-align:right;word-break:break-all">${digits(4)}${String(y).slice(2)}${digits(24)}</td></tr>` : ''}
 <tr><td style="padding:6px 0;opacity:.75;vertical-align:top">Session ID</td><td style="text-align:right;word-break:break-all">${shownId}</td></tr>
 </table></div></body>`;
   return { id, html, jpeg, dark, wrap, spaced, decoy, width, quality: jpeg ? 45 + Math.floor(rand() * 45) : undefined, name: `r${String(i).padStart(3, '0')}.${jpeg ? 'jpg' : 'png'}` };
@@ -63,6 +63,8 @@ for (let i = 0; i < count; i++) {
   await page.setViewportSize({ width: r.width, height: 600 });
   await page.setContent(r.html);
   const el = await page.$('body > div');
+  const overflow = await page.evaluate(() => Array.from(document.querySelectorAll('td')).some((td) => td.scrollWidth > td.clientWidth + 1));
+  if (overflow) throw new Error(`receipt ${r.name} overflows its column: the image would be clipped`);
   await el.screenshot({ path: join(outDir, r.name), type: r.jpeg ? 'jpeg' : 'png', ...(r.jpeg ? { quality: r.quality } : {}) });
   const meta = { ...r, html: undefined };
   manifest.push(meta);
