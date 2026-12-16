@@ -86,7 +86,8 @@ let mismatches = 0;
 let checked = 0;
 for (const [path, hash] of Object.entries(expected)) {
   if (path === '/_headers') continue; // consumed by the host, not served
-  const { res, body } = await get(path);
+  // Cloudflare Pages serves index.html at its directory URL and answers /index.html with a 308 to it.
+  const { res, body } = await get(path.replace(/(^|\/)index\.html$/, '$1'));
   checked++;
   if (!res.ok || sha256(body) !== hash) {
     mismatches++;

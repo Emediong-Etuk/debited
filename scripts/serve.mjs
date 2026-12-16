@@ -39,6 +39,10 @@ const matches = (pattern, path) => new RegExp('^' + pattern.replace(/[.+?^${}()|
 createServer((req, res) => {
   const url = new URL(req.url ?? '/', 'http://x');
   let path = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, '');
+  // Like Cloudflare Pages: /index.html (and /x/index.html) redirect to the directory URL.
+  if (/(^|\/)index\.html$/.test(url.pathname)) {
+    return res.writeHead(308, { Location: url.pathname.replace(/index\.html$/, '') + url.search }).end();
+  }
   let file = join(root, path);
   if (!file.startsWith(root)) return res.writeHead(403).end();
   if (!existsSync(file) || statSync(file).isDirectory()) {

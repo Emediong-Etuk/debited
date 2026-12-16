@@ -212,6 +212,14 @@ change. Firefox tests now use a second local server that leaves out only that he
 sends it, and `npm run verify` checks it on every page. Firefox users are not affected; only the automation
 driver loses track of the page.
 
+**First live deploy (16 Dec, 84b9268):** the deploy succeeded and every header check passed on
+`https://debited.pages.dev`. `verify` failed on one file: Cloudflare Pages answers `/index.html` with a
+308 to `/`. That exposed a real bug. The service worker precached the shell as `/index.html`, so going
+offline straight after the first visit cached a redirected response, which a navigation cannot use: the
+offline reload failed with `net::ERR_FAILED`. The local server now redirects like Pages does. A new e2e
+test ("offline straight after the first visit") failed on the old service worker and passes on the fix,
+which caches the shell under `/`. `verify` now compares `index.html` with what `/` serves.
+
 ## 8. Performance
 
 Measured on the local build with Chromium. Emulation is not a phone; **real-phone numbers are still
