@@ -1,3 +1,4 @@
+import { runs } from './runs';
 import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
 import { extractFromText, findAmount, findPrintedTime } from '../../src/extract/text';
@@ -87,7 +88,7 @@ describe('candidates', () => {
         ex(s);
         return true;
       }),
-      { numRuns: 2000 },
+      { numRuns: runs(2000) },
     );
   });
 
@@ -96,7 +97,7 @@ describe('candidates', () => {
       fc.property(fc.string({ maxLength: 80 }).filter((s) => !/\d/.test(s)), fc.string({ maxLength: 80 }).filter((s) => !/\d/.test(s)), (pre, post) => {
         return ex(`${pre}\nSession ID: ${ID}\n${post}`).best?.digits === ID;
       }),
-      { numRuns: 1000 },
+      { numRuns: runs(1000) },
     );
   });
 });

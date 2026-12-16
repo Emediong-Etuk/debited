@@ -1,3 +1,4 @@
+import { runs } from './runs';
 import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
 import {
@@ -123,7 +124,7 @@ describe('header injection', () => {
         const { url } = buildMailto(e);
         return !/[\r\n]/.test(e.subject) && !/[\r\n]/.test(url) && url.length <= MAILTO_LIMIT;
       }),
-      { numRuns: 2000 },
+      { numRuns: runs(2000) },
     );
   });
 });
@@ -262,7 +263,7 @@ describe('session IDs are never redacted, however they are laid out', () => {
           return redactSensitive('Session ID: ' + s).removed.length === 0 && redactSensitive(s).removed.length === 0;
         },
       ),
-      { numRuns: 10_000 },
+      { numRuns: runs(10_000) },
     );
   });
   it('the case that exposed the bug', () => {

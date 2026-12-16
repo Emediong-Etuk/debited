@@ -1,3 +1,4 @@
+import { runs } from './runs';
 import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
 import {
@@ -242,7 +243,7 @@ describe('properties', () => {
           return a.kind === 'ok' && b.kind === 'ok' && a.phase === b.phase && a.remaining === b.remaining;
         },
       ),
-      { numRuns: 10_000 },
+      { numRuns: runs(10_000) },
     );
   });
   it('phase is monotone in time', () => {
@@ -254,7 +255,7 @@ describe('properties', () => {
         const b = ok(side, SENT + hi);
         return order.indexOf(a.phase) <= order.indexOf(b.phase);
       }),
-      { numRuns: 10_000 },
+      { numRuns: runs(10_000) },
     );
   });
 });

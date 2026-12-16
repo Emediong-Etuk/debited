@@ -1,3 +1,4 @@
+import { runs } from './runs';
 import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
 import {
@@ -177,7 +178,7 @@ describe('properties (10,000 runs each)', () => {
         if (!hasTime(r)) return false;
         return r.code === code && r.serial === serial && JSON.stringify(r.lagos) === JSON.stringify(lagos) && r.id === id;
       }),
-      { numRuns: 10_000 },
+      { numRuns: runs(10_000) },
     );
   });
 
@@ -187,7 +188,7 @@ describe('properties (10,000 runs each)', () => {
         const r = readStamp(buildSessionId('000000', lagos, '000000000000').slice(6, 18));
         return r !== null && JSON.stringify(toLagos(r.sentAt)) === JSON.stringify(lagos);
       }),
-      { numRuns: 10_000 },
+      { numRuns: runs(10_000) },
     );
   });
 
@@ -198,7 +199,7 @@ describe('properties (10,000 runs each)', () => {
         const r = parseSessionId(s, now, lookupInstitution);
         return kinds.has(r.kind);
       }),
-      { numRuns: 10_000 },
+      { numRuns: runs(10_000) },
     );
   });
 
@@ -209,7 +210,7 @@ describe('properties (10,000 runs each)', () => {
         for (const [pos, sep] of [...cuts].sort((a, b) => b[0] - a[0])) s = s.slice(0, pos) + sep + s.slice(pos);
         return JSON.stringify(parse(s)) === JSON.stringify(parse(id));
       }),
-      { numRuns: 10_000 },
+      { numRuns: runs(10_000) },
     );
   });
 });
