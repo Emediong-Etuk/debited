@@ -26,7 +26,7 @@ export function App() {
             <Proof />
           </Suspense>
         ) : (
-          <Tool sampleOnLoad={params.get('sample') === '1'} />
+          <Tool sampleOnLoad={params.get('sample') === '1'} tour={params.get('tour') === '1'} />
         )}
       </main>
       <Footer />

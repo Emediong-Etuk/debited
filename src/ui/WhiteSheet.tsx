@@ -107,7 +107,7 @@ export function CheckSheet({ c, result, strip, doubt, unconfirmed, onDigits, onC
         </p>
       )}
       <div className="row" style={{ marginTop: 12 }}>
-        <button type="button" className="btn primary big" disabled={!ok} onClick={onConfirm}>
+        <button type="button" className="btn primary big" data-tour="confirm" disabled={!ok} onClick={onConfirm}>
           These match
         </button>
       </div>

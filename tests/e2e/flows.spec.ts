@@ -116,6 +116,22 @@ test('the sample can never send', async ({ page }) => {
   await done();
 });
 
+test('?tour=1 walks 5 steps over the SAMPLE case and closes', async ({ page }) => {
+  const done = await guard(page);
+  await page.goto('/?tour=1');
+  const titles: string[] = [];
+  for (let i = 0; i < 5; i++) {
+    const title = page.locator('.driver-popover-title');
+    await expect(title).toHaveText(new RegExp(`^${i + 1} of 5`));
+    titles.push(await title.innerText());
+    await page.locator('.driver-popover-next-btn').click();
+  }
+  expect(titles).toHaveLength(5);
+  await expect(page.locator('.driver-popover')).toHaveCount(0);
+  await expect(page.getByText('SAMPLE').first()).toBeVisible();
+  await done();
+});
+
 test('unknown code still shows the time and continues to the manual bank pick', async ({ page }) => {
   const done = await guard(page);
   await page.goto('/');
