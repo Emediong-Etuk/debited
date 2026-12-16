@@ -15,7 +15,7 @@ served by `scripts/serve.mjs` with the production headers from `public/_headers`
 | Deadline boundaries | −1 s / exact / +1 s on each deadline | all | ✅ |
 | Mutation score, `src/core` (Stryker) | **95.52%** | ≥ 85% | ✅ (75.50% on the first run, see below) |
 | OCR, synthetic receipts (n = 220) | 209 exact (**95.0%**). Silent-wrong 4 (1.8%): **0** confirmable without a warning | report it | ✅ reported |
-| OCR, real receipts | **none yet** (gate G1 open) | every real receipt | ❌ **missing** |
+| Real receipts (owner-checked) | 8 from 4 apps; 3 carry a session ID, all 3 decoded to the right bank and time | ≥ 8 from ≥ 5 apps, ≥ 80 % with an ID | ❌ **G1 fails as written**; see GATES.md |
 | Zero requests to other origins | 0 in every e2e test and in the 220-receipt benchmark | 0 | ✅ |
 | Offline (service worker + OCR) | passes in Chromium | passes | ✅ Chromium only |
 | e2e at 360 px, Chromium | 15 / 15 | all | ✅ |
@@ -150,7 +150,7 @@ receipt before anything is written.
 **By attribute (run 2, exact):** dark 66/69, wrapped 47/51, spaced 27/28, JPEG 75/78, decoy 132/137,
 no decoy 77/83.
 
-**Not measured:** real receipts (G1: none supplied yet), photos of paper receipts, phone screenshots with
+**Not measured:** OCR accuracy on real receipts (the owner checked the 3 real ones by eye; see G1), photos of paper receipts, phone screenshots with
 status bars, and very low-end phones.
 
 ## 5. Network: zero requests to other origins

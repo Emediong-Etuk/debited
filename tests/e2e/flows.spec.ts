@@ -201,6 +201,7 @@ test('manual path without a session ID', async ({ page }) => {
   const done = await guard(page);
   await page.goto('/');
   await page.getByRole('button', { name: 'Enter the details yourself' }).click();
+  await page.getByRole('button', { name: /^No, different banks/ }).click();
   await page.getByLabel('Bank it was sent from').selectOption({ label: 'GTBank (Guaranty Trust Bank)' });
   await page.getByLabel('Date').fill('2026-12-01');
   await page.getByLabel('Time (Nigerian time)').fill('10:22:03');
@@ -210,6 +211,20 @@ test('manual path without a session ID', async ({ page }) => {
   const preview = page.getByLabel('Complaint preview');
   await expect(preview).toContainText('Reference: FT26120112345');
   await expect(preview).toContainText('Tue 1 Dec 2026, 10:22:03 WAT');
+  await done();
+});
+
+test('manual path, same bank or app: explain that the NIP deadlines do not apply, and write no complaint', async ({ page }) => {
+  const done = await guard(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Enter the details yourself' }).click();
+  await page.getByRole('button', { name: /^Yes, the same bank or app/ }).click();
+  await expect(page.getByRole('note')).toContainText('does not go through NIP');
+  await expect(page.getByRole('note')).toContainText('in-app support');
+  await expect(page.getByRole('button', { name: 'Continue' })).toHaveCount(0);
+  await expect(page.getByLabel('Date')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Back' }).click();
+  await expect(page.getByRole('button', { name: 'Choose receipt' })).toBeVisible();
   await done();
 });
 

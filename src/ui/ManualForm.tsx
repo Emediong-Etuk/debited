@@ -11,7 +11,11 @@ export interface ManualResult {
   amountKobo: number | undefined;
 }
 
-/** The manual path: for receipts with no session ID, same-bank transfers, or anything we cannot read. */
+/**
+ * The manual path: for receipts with no session ID, or anything we cannot read. It asks first whether both
+ * accounts are at one institution: such a transfer does not go over NIP, so the NIP deadlines do not apply
+ * and we do not write a complaint that cites them (docs/GATES.md, G1).
+ */
 export function ManualForm({ now, onDone, onCancel }: { now: number; onDone: (r: ManualResult) => void; onCancel: () => void }) {
   const id = useId();
   const [code, setCode] = useState<string>();
@@ -21,6 +25,7 @@ export function ManualForm({ now, onDone, onCancel }: { now: number; onDone: (r:
   const [ref, setRef] = useState('');
   const [amount, setAmount] = useState('');
   const [error, setError] = useState<string>();
+  const [same, setSame] = useState<boolean>();
 
   const submit = () => {
     const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
@@ -45,31 +50,57 @@ export function ManualForm({ now, onDone, onCancel }: { now: number; onDone: (r:
         <span>White copy · yours</span>
         <span>Enter the details</span>
       </p>
-      <h2 id={`${id}-t`}>What does your receipt say?</h2>
-      <div className="fields">
-        <BankSelect label="Bank it was sent from" code={code} name={name} onChange={(c, n) => { setCode(c); setName(n); }} />
-        <div className="field">
-          <label htmlFor={`${id}-d`}>Date</label>
-          <input id={`${id}-d`} type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-        </div>
-        <div className="field">
-          <label htmlFor={`${id}-tm`}>Time (Nigerian time)</label>
-          <input id={`${id}-tm`} type="time" step={1} value={time} onChange={(e) => setTime(e.target.value)} />
-        </div>
-        <div className="field">
-          <label htmlFor={`${id}-r`}>Reference or transaction number (optional)</label>
-          <input id={`${id}-r`} autoComplete="off" maxLength={60} value={ref} onChange={(e) => setRef(e.target.value)} />
-        </div>
-        <div className="field">
-          <label htmlFor={`${id}-a`}>Amount (optional)</label>
-          <input id={`${id}-a`} inputMode="decimal" autoComplete="off" placeholder="₦0.00" value={amount} onChange={(e) => setAmount(e.target.value)} />
-        </div>
-      </div>
-      {error && <p className="warn" role="alert">{error}</p>}
-      <div className="row">
-        <button type="button" className="btn primary big" onClick={submit}>
-          Continue
+      <h2 id={`${id}-t`}>Were both accounts at the same bank or app?</h2>
+      <p className="note">Your receipt names the other side&apos;s bank. OPay to OPay is the same; OPay to GTBank is not.</p>
+      <div className="sides">
+        <button type="button" className="btn big" aria-pressed={same === false} onClick={() => setSame(false)}>
+          No, different banks
+          <small>The money went from one bank or app to another.</small>
         </button>
+        <button type="button" className="btn big" aria-pressed={same === true} onClick={() => setSame(true)}>
+          Yes, the same bank or app
+          <small>Both accounts are at one bank or app.</small>
+        </button>
+      </div>
+      {same === true && (
+        <p className="warn" role="note">
+          A transfer inside one bank or app does not go through NIP, the system that moves money between banks. The
+          deadlines Debited checks come from the CBN&apos;s rule for transfers between banks, so they do not apply here,
+          and Debited will not write a complaint that cites them. Contact the bank or app through its own in-app
+          support, and give them the transaction ID on your receipt.
+        </p>
+      )}
+      {same === false && (
+        <>
+          <h3>What does your receipt say?</h3>
+          <div className="fields">
+            <BankSelect label="Bank it was sent from" code={code} name={name} onChange={(c, n) => { setCode(c); setName(n); }} />
+            <div className="field">
+              <label htmlFor={`${id}-d`}>Date</label>
+              <input id={`${id}-d`} type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+            </div>
+            <div className="field">
+              <label htmlFor={`${id}-tm`}>Time (Nigerian time)</label>
+              <input id={`${id}-tm`} type="time" step={1} value={time} onChange={(e) => setTime(e.target.value)} />
+            </div>
+            <div className="field">
+              <label htmlFor={`${id}-r`}>Reference or transaction number (optional)</label>
+              <input id={`${id}-r`} autoComplete="off" maxLength={60} value={ref} onChange={(e) => setRef(e.target.value)} />
+            </div>
+            <div className="field">
+              <label htmlFor={`${id}-a`}>Amount (optional)</label>
+              <input id={`${id}-a`} inputMode="decimal" autoComplete="off" placeholder="₦0.00" value={amount} onChange={(e) => setAmount(e.target.value)} />
+            </div>
+          </div>
+          {error && <p className="warn" role="alert">{error}</p>}
+          <div className="row">
+            <button type="button" className="btn primary big" onClick={submit}>
+              Continue
+            </button>
+          </div>
+        </>
+      )}
+      <div className="row">
         <button type="button" className="btn quiet" onClick={onCancel}>
           Back
         </button>

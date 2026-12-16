@@ -7,7 +7,7 @@ Each gate records the date, the evidence and the decision. A gate that cannot be
 
 ## G1. Do real receipts carry a readable session ID today?
 
-**Status: OPEN. First 8 receipts reported by the owner (16 Dec 2026); 4 questions outstanding (below).**
+**Status: FAIL as written (16 Dec 2026): 3 of 8 receipts carry a session ID. Every one of the 3 decoded correctly. Fallback applied; see the decision below. More receipts still wanted.**
 
 Needed: at least 8 real receipts from at least 5 apps (OPay, PalmPay, Moniepoint, Kuda, GTBank, Access,
 First Bank, UBA, Zenith), the owner's own or shared with permission. Each will be decoded and its bank and
@@ -17,11 +17,11 @@ time compared with what the receipt prints. Results go in the table below and re
 | # | App | 30-digit ID present | Decoded bank | Printed bank | Decoded time | Printed time | Δ | Match |
 |---|---|---|---|---|---|---|---|---|
 | 1 | OPay | No | n/a | not reported | n/a | 16 Dec 2026 22:02:31 | n/a | n/a |
-| 2 | Grey | Yes | not reported | not reported | not reported | 16 Dec 2026 13:49 | ? | ? |
+| 2 | Grey | Yes | matched (owner) | not reported | matched (owner) | 16 Dec 2026 13:49 | none reported | Yes |
 | 3 | FirstBank | No | n/a | not reported | n/a | 12 Dec 2026 13:42 | n/a | n/a |
-| 4 | FairMoney | No | n/a | not reported | n/a | 6 Dec 2026 09:28:36 (also 09:28:33, see note) | n/a | n/a |
-| 5 | OPay | Yes | not reported | not reported | not reported | 16 Dec 2026 21:55:25 | ? | ? |
-| 6 | Grey | Yes | not reported | not reported | not reported | 11 Dec 2026 20:09 | ? | ? |
+| 4 | FairMoney | No | n/a | not reported | n/a | 6 Dec 2026 09:28:33 debited, 09:28:36 received | n/a | n/a |
+| 5 | OPay | Yes | matched (owner) | not reported | matched (owner) | 16 Dec 2026 21:55:25 | none reported | Yes |
+| 6 | Grey | Yes | matched (owner) | not reported | matched (owner) | 11 Dec 2026 20:09 | none reported | Yes |
 | 7 | FirstBank | No | n/a | not reported | n/a | 9 Dec 2026 12:52 | n/a | n/a |
 | 8 | FairMoney | No | n/a | not reported | n/a | 26 Nov 2026 10:06:36 | n/a | n/a |
 
@@ -29,25 +29,40 @@ Source: the owner, 16 Dec 2026, from the owner's own receipt screenshots, report
 present, and the time. The screenshots themselves are not in the repo. Times are copied exactly as reported.
 "Not reported" means the owner did not give that value; nothing has been filled in.
 
-Note on #4: the owner gave two times, 09:28:36 ("time debited") and 09:28:33 ("time printed"). Which field on
-the receipt each one comes from is one of the open questions.
+Note on #4: the FairMoney receipt prints two times: 09:28:33, when the sender was debited, and 09:28:36, when
+the receiver was credited.
 
 **Tally so far:** 8 receipts from 4 apps (target: 5 apps). 3 of 8 (37.5 %) carry a session ID: both Grey
 receipts and one of the two OPay receipts. Neither FirstBank receipt nor either FairMoney receipt does.
 
-**Open questions (asked 16 Dec):**
+**Questions asked 16 Dec, and the owner's answers the same day:**
 
-1. For #1, #3, #4, #7 and #8: does the receipt itself have no session ID, or does it have one that Debited
-   failed to find?
-2. Were any of those transfers to an account at the same bank or app (for example OPay to OPay)? A transfer
-   inside one institution does not go over NIP, so it has no NIP session ID, and the NIP rule does not apply
-   to it.
-3. For #2, #5 and #6: what bank and time did Debited show, and do they agree with the receipt?
-4. In each row, does the time come from the receipt or from Debited?
+1. *For #1, #3, #4, #7 and #8, is there no session ID on the receipt, or did Debited miss one?* None on the
+   receipt. Each shows the app's own transaction ID instead. So the reader did not miss anything.
+2. *Were any of those transfers to an account at the same bank or app?* "Yes." The answer was not broken down
+   by receipt, so we do not claim that all five were.
+3. *For #2, #5 and #6, did the bank and time Debited showed agree with the receipt?* Yes, both, on all three.
+4. *Where do the times come from?* See the note on #4 above.
 
-**Reading so far, not yet a decision:** the 80 % pass mark is not met (37.5 %). If question 2 shows that
-the receipts without an ID were all same-institution transfers, the right measure becomes "share of
-inter-bank receipts with an ID", which would be 3 of 3. G1 is decided when the four questions are answered.
+**Result under the rule as written: FAIL.** 3 of 8 (37.5 %) carry an ID, against 80 %, and the receipts come
+from 4 apps, against 5. Every receipt that did carry an ID decoded to the right bank and time (3 of 3, from 2
+apps); that is too few to claim more.
+
+**Decision (16 Dec 2026).** The fallback says manual entry becomes the front door. The evidence says two
+things the rule did not foresee. First, reading was right every time an ID existed. Second, at least some
+receipts without an ID were same-institution transfers, which do not go over NIP, so the NIP rule does not
+cover them at all, and a manual NIP complaint would be wrong for them. Following the evidence:
+
+- *Enter the details yourself* moves from a footnote into the main row of buttons on the first screen, next to
+  *Choose receipt*. Reading stays the first button.
+- The manual path now asks first whether both accounts are at the same bank or app. If they are, it says the
+  NIP deadlines do not apply, points to the institution's in-app support with the transaction ID, and writes
+  no complaint.
+- When no session ID is found, the message no longer suggests the screenshot was the problem only; it says
+  same-institution receipts usually have none.
+
+Still wanted: more receipts, from at least one more app, and especially transfers between two different
+institutions (GTBank, Access, Kuda, Moniepoint, PalmPay and so on).
 
 Pass: ≥ 80 % carry a 30-digit ID and every one decodes to the right bank within 5 minutes of the printed time.
 Fail: manual entry (bank, date, time, reference) becomes the front door, and decoding becomes the shortcut.
