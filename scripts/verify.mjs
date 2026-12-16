@@ -5,7 +5,7 @@
 //
 // 1. Fetches /build-info.json, checks out that commit in a scratch git worktree, runs a clean build
 //    (npm ci + build) and compares the SHA-256 of every built file with the file served live.
-// 2. Checks the security headers (CSP network lock, HSTS, nosniff, referrer, permissions).
+// 2. Checks the security headers (CSP network lock, HSTS, nosniff, referrer, COOP, permissions).
 // 3. Opens /proof in a real browser and checks that every public test vector decodes as expected,
 //    with zero requests to any other origin.
 // 4. Runs the data gate: every rule has a source; every contact passes its domain allowlist.
@@ -111,6 +111,7 @@ for (const path of ['/', '/proof', '/sw.js']) {
   else console.log(`SKIP  ${path}: HSTS (not https)`);
   line(h('x-content-type-options') === 'nosniff', `${path}: X-Content-Type-Options nosniff`);
   line(h('referrer-policy') === 'no-referrer', `${path}: Referrer-Policy no-referrer`);
+  line(h('cross-origin-opener-policy') === 'same-origin', `${path}: Cross-Origin-Opener-Policy same-origin`);
   line(/camera=\(\)/.test(h('permissions-policy')) && /geolocation=\(\)/.test(h('permissions-policy')), `${path}: Permissions-Policy denies unused features`);
 }
 

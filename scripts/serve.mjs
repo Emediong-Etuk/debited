@@ -31,6 +31,9 @@ function parseHeaders() {
   return rules;
 }
 const rules = parseHeaders();
+// Test-only: DROP_HEADERS=Name,Name leaves those headers out (see playwright.config.ts for the one use).
+const dropped = new Set((process.env.DROP_HEADERS ?? '').split(',').map((h) => h.trim().toLowerCase()).filter(Boolean));
+if (dropped.size) console.error(`serve.mjs: NOT sending ${[...dropped].join(', ')} (test server on port ${port})`);
 const matches = (pattern, path) => new RegExp('^' + pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$').test(path);
 
 createServer((req, res) => {
@@ -42,7 +45,7 @@ createServer((req, res) => {
     const html = join(file, 'index.html');
     file = existsSync(html) ? html : join(root, 'index.html');
   }
-  for (const r of rules) if (matches(r.pattern, url.pathname)) for (const [k, v] of Object.entries(r.headers)) res.setHeader(k, v);
+  for (const r of rules) if (matches(r.pattern, url.pathname)) for (const [k, v] of Object.entries(r.headers)) if (!dropped.has(k.toLowerCase())) res.setHeader(k, v);
   const type = TYPES[extname(file)] ?? 'application/octet-stream';
   res.setHeader('Content-Type', type);
   let body = readFileSync(file);

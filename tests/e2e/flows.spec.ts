@@ -53,8 +53,9 @@ async function guard(page: Page) {
     d.dismiss();
   });
   const external: string[] = [];
+  const origin = new URL(test.info().project.use.baseURL ?? 'http://localhost:4174').origin;
   page.on('request', (r) => {
-    if (!r.url().startsWith('http://localhost:4174') && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) external.push(r.url());
+    if (!r.url().startsWith(origin + '/') && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) external.push(r.url());
   });
   return async () => {
     const csp = await page.evaluate(() => (window as unknown as { __csp?: string[] }).__csp ?? []).catch(() => []);

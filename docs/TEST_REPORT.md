@@ -202,6 +202,16 @@ they run.
    with its own paste prompt and leaves the read pending. Paste now opens the box at once and tries the
    clipboard in the background (57d2ef9).
 
+**Intermittent Firefox hang in CI (found and fixed on 16 Dec, after the runs above):** in most CI runs
+1–2 Firefox tests timed out on `page.goto`. Each time it was a different test, and never in Chromium or
+WebKit. Failure diagnostics (now printed in the job log) showed the page had loaded: `readyState` was
+`complete` and no requests were pending, but the driver never reported `load`. This matches
+[Mozilla bug 1706353](https://bugzilla.mozilla.org/show_bug.cgi?id=1706353). Under automation, a
+navigation that changes process can time out, and `Cross-Origin-Opener-Policy: same-origin` causes such a
+change. Firefox tests now use a second local server that leaves out only that header. Production still
+sends it, and `npm run verify` checks it on every page. Firefox users are not affected; only the automation
+driver loses track of the page.
+
 ## 8. Performance
 
 Measured on the local build with Chromium. Emulation is not a phone; **real-phone numbers are still
