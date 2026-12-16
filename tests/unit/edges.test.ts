@@ -14,6 +14,9 @@ import {
   type CaseInput,
 } from '../../src/core/complaint';
 import { buildIcs, complaintReminders, fold } from '../../src/core/ics';
+import { ACK_WINDOW, DAY, HOUR, MINUTE, RESOLVE_WINDOW, caseDeadlines, computeStatus, escalation } from '../../src/core/deadlines';
+import { describeStatus } from '../../src/core/describe';
+import { parseNaira } from '../../src/core/format';
 
 const NOW = Date.UTC(2026, 11, 16, 12, 0, 0);
 const none = () => undefined;
@@ -345,4 +348,43 @@ describe('calendar file (golden)', () => {
     expect(fold('x'.repeat(75))).toBe('x'.repeat(75));
     expect(fold('x'.repeat(76))).toBe('x'.repeat(75) + '\r\n x');
   });
+});
+
+describe('deadline list, resolution boundary and status flags', () => {
+  const SENT = Date.UTC(2026, 11, 15, 9, 22, 3);
+  const COMPLAINED = SENT + 30 * HOUR;
+  it.each(['sender', 'recipient'] as const)('%s: ack is complaint + 3 days, escalate is complaint + 14 days', (side) => {
+    const list = caseDeadlines(side, SENT, { complaintSentAt: COMPLAINED }, COMPLAINED + 4 * DAY);
+    const at = Object.fromEntries(list.map((d) => [d.key, d.at]));
+    const passed = Object.fromEntries(list.map((d) => [d.key, d.passed]));
+    expect(at['ack']).toBe(COMPLAINED + ACK_WINDOW);
+    expect(at['escalate']).toBe(COMPLAINED + RESOLVE_WINDOW);
+    expect(passed['ack']).toBe(true);
+    expect(passed['escalate']).toBe(false);
+    expect(caseDeadlines(side, SENT, {}, COMPLAINED).some((d) => d.key === 'ack')).toBe(false);
+  });
+  it('resolved only from the moment it was marked resolved', () => {
+    const ev = { complaintSentAt: COMPLAINED, resolvedAt: COMPLAINED + DAY };
+    expect(escalation(ev, COMPLAINED + DAY - 1000).state).toBe('locked');
+    expect(escalation(ev, COMPLAINED + DAY).state).toBe('resolved');
+  });
+  it('the credit window is not overdue; one second after it is', () => {
+    const open = computeStatus('recipient', SENT, {}, SENT + 3 * MINUTE);
+    const late = computeStatus('recipient', SENT, {}, SENT + 4 * MINUTE + 1000);
+    expect(describeStatus(open, SENT + 3 * MINUTE).overdue).toBe(false);
+    expect(describeStatus(late, SENT + 4 * MINUTE + 1000).overdue).toBe(true);
+    expect(describeStatus(late, SENT + 4 * MINUTE + 1000).headline).toMatch(/^Overdue by 1 second\./);
+  });
+});
+
+describe('parseNaira prefixes', () => {
+  it.each([
+    ['₦5,000', 500000],
+    ['  ₦ 5,000.50', 500050],
+    ['N 12,500.00', 1250000],
+    ['n12500', 1250000],
+    ['NGN5000', 500000],
+    ['ngn 5,000.5', 500050],
+  ])('%s', (input, kobo) => expect(parseNaira(input)).toBe(kobo));
+  it.each(['x N5000', '5k', 'N', '₦5,000 x', '5000.123'])('rejects %s', (input) => expect(parseNaira(input)).toBeNull());
 });
