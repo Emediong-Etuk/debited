@@ -9,6 +9,35 @@ Date: 26 Jun 2023, 18:00:03
 Session ID: ${ID}
 Recipient: SAMPLE RECIPIENT`;
 
+// Diagnostics for failures: CI keeps the HTML report as an artifact, but the job log is what is always
+// readable, so a failed test prints the requests that never finished, the console and the page state.
+const pending = new WeakMap<Page, Map<string, number>>();
+const consoleLog = new WeakMap<Page, string[]>();
+test.beforeEach(async ({ page }) => {
+  const open = new Map<string, number>();
+  const lines: string[] = [];
+  pending.set(page, open);
+  consoleLog.set(page, lines);
+  const t0 = Date.now();
+  page.on('request', (r) => open.set(`${r.method()} ${r.url()} [${r.resourceType()}]`, Date.now() - t0));
+  const done = (r: { method(): string; url(): string; resourceType(): string }) => open.delete(`${r.method()} ${r.url()} [${r.resourceType()}]`);
+  page.on('requestfinished', done);
+  page.on('requestfailed', (r) => {
+    done(r);
+    lines.push(`requestfailed ${r.url()}: ${r.failure()?.errorText ?? ''}`);
+  });
+  page.on('console', (m) => lines.push(`console.${m.type()}: ${m.text()}`.slice(0, 300)));
+  page.on('crash', () => lines.push('page crashed'));
+});
+test.afterEach(async ({ page }, testInfo) => {
+  if (testInfo.status === testInfo.expectedStatus) return;
+  const open = [...(pending.get(page) ?? new Map<string, number>())].map(([k, ms]) => `  ${k} (started at +${ms} ms)`);
+  const state = await page.evaluate(() => `${document.readyState} ${location.href}`).catch((e: unknown) => `evaluate failed: ${String(e)}`);
+  console.log(
+    [`[diag] ${testInfo.project.name} › ${testInfo.title}`, `[diag] page: ${state}`, `[diag] unfinished requests (${open.length}):`, ...open, ...(consoleLog.get(page) ?? []).map((l) => `[diag] ${l}`)].join('\n'),
+  );
+});
+
 /** Collect CSP violations and page errors; every test fails if any appear. */
 async function guard(page: Page) {
   const problems: string[] = [];
@@ -24,8 +53,9 @@ async function guard(page: Page) {
     d.dismiss();
   });
   const external: string[] = [];
+  const origin = new URL(test.info().project.use.baseURL ?? 'http://localhost:4174').origin;
   page.on('request', (r) => {
-    if (!r.url().startsWith('http://localhost:4174') && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) external.push(r.url());
+    if (!r.url().startsWith(origin + '/') && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) external.push(r.url());
   });
   return async () => {
     const csp = await page.evaluate(() => (window as unknown as { __csp?: string[] }).__csp ?? []).catch(() => []);

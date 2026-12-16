@@ -8,6 +8,17 @@ const EXPECTED = '100033240728163152092190300698';
 test.describe('privacy and offline (Chromium: service worker + OCR)', () => {
   test.skip(({ browserName }) => browserName !== 'chromium', 'service-worker request accounting is Chromium-only in Playwright');
 
+  test('offline straight after the first visit still opens the app', async ({ context, page }) => {
+    // The host answers /index.html with a 308 to /. The shell must be cached in a form a navigation can use.
+    await page.goto('/');
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await context.setOffline(true);
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Try a sample' })).toBeVisible();
+    await page.goto('/proof');
+    await expect(page.getByRole('heading').first()).toBeVisible();
+  });
+
   test('after assets are cached, image to complaint makes zero network requests, and works offline', async ({ context, page }) => {
     test.setTimeout(180_000);
     // 1. First visit: install the service worker, then warm the OCR files with one read.

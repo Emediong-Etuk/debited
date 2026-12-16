@@ -31,18 +31,25 @@ function parseHeaders() {
   return rules;
 }
 const rules = parseHeaders();
+// Test-only: DROP_HEADERS=Name,Name leaves those headers out (see playwright.config.ts for the one use).
+const dropped = new Set((process.env.DROP_HEADERS ?? '').split(',').map((h) => h.trim().toLowerCase()).filter(Boolean));
+if (dropped.size) console.error(`serve.mjs: NOT sending ${[...dropped].join(', ')} (test server on port ${port})`);
 const matches = (pattern, path) => new RegExp('^' + pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$').test(path);
 
 createServer((req, res) => {
   const url = new URL(req.url ?? '/', 'http://x');
   let path = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, '');
+  // Like Cloudflare Pages: /index.html (and /x/index.html) redirect to the directory URL.
+  if (/(^|\/)index\.html$/.test(url.pathname)) {
+    return res.writeHead(308, { Location: url.pathname.replace(/index\.html$/, '') + url.search }).end();
+  }
   let file = join(root, path);
   if (!file.startsWith(root)) return res.writeHead(403).end();
   if (!existsSync(file) || statSync(file).isDirectory()) {
     const html = join(file, 'index.html');
     file = existsSync(html) ? html : join(root, 'index.html');
   }
-  for (const r of rules) if (matches(r.pattern, url.pathname)) for (const [k, v] of Object.entries(r.headers)) res.setHeader(k, v);
+  for (const r of rules) if (matches(r.pattern, url.pathname)) for (const [k, v] of Object.entries(r.headers)) if (!dropped.has(k.toLowerCase())) res.setHeader(k, v);
   const type = TYPES[extname(file)] ?? 'application/octet-stream';
   res.setHeader('Content-Type', type);
   let body = readFileSync(file);

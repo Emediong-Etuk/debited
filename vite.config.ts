@@ -44,13 +44,15 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// The shell is cached under '/', never '/index.html': Cloudflare Pages answers /index.html with a 308 to '/',
+// and a redirected response cannot be used to answer a navigation, so offline loads would fail.
 async function networkFirst(request) {
   try {
     const res = await fetch(request);
-    if (res.ok) (await caches.open(SHELL)).put('/index.html', res.clone());
+    if (res.ok && !res.redirected) (await caches.open(SHELL)).put('/', res.clone());
     return res;
   } catch {
-    return (await caches.match('/index.html')) || Response.error();
+    return (await caches.match('/')) || Response.error();
   }
 }
 
@@ -108,7 +110,7 @@ function buildArtifacts(): Plugin {
         (p) => !p.startsWith('/ocr/') && !p.startsWith('/pdf/') && p !== '/sw.js' && p !== '/_headers' && p !== '/_redirects' && !p.endsWith('.map') && !p.endsWith('.woff'),
       );
       const version = sha256(precache.map((p) => p + sha256(readFileSync(join(outDir, p)))).join('\n')).slice(0, 16);
-      writeFileSync(join(outDir, 'sw.js'), swSource(version, precache.map((p) => (p === '/index.html' ? '/index.html' : p))));
+      writeFileSync(join(outDir, 'sw.js'), swSource(version, precache.map((p) => (p === '/index.html' ? '/' : p))));
       const hashes: Record<string, string> = {};
       for (const p of files()) hashes[p] = sha256(readFileSync(join(outDir, p)));
       writeFileSync(join(outDir, 'build-info.json'), JSON.stringify({ commit: commit(), version, files: hashes }, null, 2) + '\n');
