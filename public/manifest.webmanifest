@@ -1,0 +1,11 @@
+{
+  "name": "Debited",
+  "short_name": "Debited",
+  "description": "Read your transfer receipt on your phone and complain to the right bank.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#e8ecf1",
+  "theme_color": "#1b2e83",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
