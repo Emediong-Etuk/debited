@@ -248,3 +248,27 @@ describe('sensitive data is dropped', () => {
     expect(luhn('12a4')).toBe(false);
   });
 });
+
+describe('session IDs are never redacted, however they are laid out', () => {
+  it('property: any 30 digits, any grouping, any wrapping', () => {
+    const digit = fc.constantFrom(...'0123456789');
+    fc.assert(
+      fc.property(
+        fc.string({ unit: digit, minLength: 30, maxLength: 30 }),
+        fc.array(fc.tuple(fc.integer({ min: 1, max: 29 }), fc.constantFrom(' ', '  ', '-', '\n', '\n\n')), { maxLength: 5 }),
+        (id, cuts) => {
+          let s = id;
+          for (const [pos, sep] of [...new Map(cuts).entries()].sort((a, b) => b[0] - a[0])) s = s.slice(0, pos) + sep + s.slice(pos);
+          return redactSensitive('Session ID: ' + s).removed.length === 0 && redactSensitive(s).removed.length === 0;
+        },
+      ),
+      { numRuns: 10_000 },
+    );
+  });
+  it('the case that exposed the bug', () => {
+    expect(redactSensitive('Session ID 000013 240926201014 016825\n216699').removed).toEqual([]);
+  });
+  it('a grouped card number is still caught', () => {
+    expect(redactSensitive('5399-8312-3456-7899 and 4111111111111111').removed).toHaveLength(1);
+  });
+});

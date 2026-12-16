@@ -46,9 +46,11 @@ export function luhn(digits: string): boolean {
   return digits.length > 0 && sum % 10 === 0;
 }
 
-// Unlabelled card numbers: 16–19 digits (optionally in groups of 4) that pass Luhn and start like a
-// Visa (4), Mastercard (2/5) or Verve (5061/650) card. Session IDs are 30 digits and never match.
-const BARE_CARD = /(?<!\d)(?:\d{4}[ -]?){3}\d{4}(?:\d{1,3})?(?!\d)/g;
+// Unlabelled card numbers: exactly 16 digits, unbroken or in four groups of four, with no other digits
+// touching them, that pass Luhn and start like a Visa (4), Mastercard (2/5) or Verve (5061/650) card.
+// Digits nearby (even across line breaks) or a 'Session' label just before mean it is part of a session
+// ID, not a card. Anything looser eats pieces of spaced or wrapped session IDs.
+const BARE_CARD = /(?<!\d[\s-]*)\d{4}([ -]?)\d{4}\1\d{4}\1\d{4}(?![\s-]*\d)/g;
 
 /** Returns the text with sensitive values replaced by "[removed]", and what was removed. */
 export function redactSensitive(text: string): { text: string; removed: Redaction[] } {
@@ -60,7 +62,8 @@ export function redactSensitive(text: string): { text: string; removed: Redactio
       return '[removed]';
     });
   }
-  out = out.replace(BARE_CARD, (m) => {
+  out = out.replace(BARE_CARD, (m, _sep: string, offset: number, whole: string) => {
+    if (/session/i.test(whole.slice(Math.max(0, offset - 80), offset))) return m;
     const d = m.replace(/\D/g, '');
     if (/^(4|5[1-5]|2[2-7]|5061|650)/.test(d) && luhn(d)) {
       removed.push({ kind: 'card' });
