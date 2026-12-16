@@ -9,3 +9,6 @@ playwright-report/
 .DS_Store
 # Never commit unredacted receipts. Redacted copies go in evidence/receipts/ only.
 private/
+# Copied from node_modules at build time (scripts/copy-assets.mjs); not committed.
+public/ocr/
+public/pdf/
