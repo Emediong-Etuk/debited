@@ -19,27 +19,27 @@ export interface RuleRef {
 export interface CaseInput {
   side: Side;
   /** Confirmed 30-digit session ID. Absent on the manual path. */
-  sessionId?: string;
+  sessionId?: string | undefined;
   /** Any other reference the user has, on the manual path. */
-  reference?: string;
+  reference?: string | undefined;
   sentAt: number;
   /** The institution that sent the money (from the session ID, or picked). */
-  sendingBank?: string;
+  sendingBank?: string | undefined;
   /** Who the complaint goes to: A → the user's sending bank; B → the user's receiving bank. */
   complaintBank: string;
   /** Email for complaintBank from verified contacts, or undefined. */
-  complaintEmail?: string;
-  amountKobo?: number;
+  complaintEmail?: string | undefined;
+  amountKobo?: number | undefined;
   /** A: who the user sent to. B: who says they sent it. */
-  counterpartyName?: string;
-  counterpartyBank?: string;
+  counterpartyName?: string | undefined;
+  counterpartyBank?: string | undefined;
   /** The user's own account number. Masked to the last 4 digits unless showFullAccount. */
-  accountNumber?: string;
-  showFullAccount?: boolean;
-  customerName?: string;
-  trackingNumber?: string;
+  accountNumber?: string | undefined;
+  showFullAccount?: boolean | undefined;
+  customerName?: string | undefined;
+  trackingNumber?: string | undefined;
   /** When the complaint to the bank was sent (for the CBN letter). */
-  complaintSentAt?: number;
+  complaintSentAt?: number | undefined;
   sample: boolean;
 }
 
