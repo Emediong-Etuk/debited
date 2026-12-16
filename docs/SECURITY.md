@@ -85,6 +85,18 @@ the cases, and the privacy page says so.
   `vite.config.ts`. `npm audit` reports 0 vulnerabilities.
 - Secret scanning: to be enabled in the repository settings by the owner.
 
+## Deployment
+
+`.github/workflows/deploy.yml` deploys `main` to Cloudflare Pages (`https://debited.pages.dev`), and only
+after `ci` has passed on that exact commit. It builds from a clean checkout, checks that the build names
+that commit, deploys with wrangler 4.174.0 (exact version, telemetry off), waits until the live
+`/build-info.json` names the commit, then runs `npm run verify` against the live site. A failed verify fails
+the workflow.
+
+The Cloudflare token is a GitHub Actions secret (`CLOUDFLARE_API_TOKEN`) with one permission:
+Account → Cloudflare Pages → Edit, on one account. It is passed only to the deploy step. The account ID in
+the workflow is an identifier, not a secret.
+
 ## Reporting
 
 Please open a GitHub issue without exploit details and ask for a private channel.
