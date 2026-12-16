@@ -18,9 +18,13 @@ media-src 'self';
 worker-src 'self';
 manifest-src 'self';
 connect-src 'self';
-form-action 'none'; base-uri 'none'; frame-ancestors 'none';
-upgrade-insecure-requests
+form-action 'none'; base-uri 'none'; frame-ancestors 'none'
 ```
+
+`upgrade-insecure-requests` was in the first version and was removed on 16 Dec. It adds nothing here,
+because every resource is same-origin and HSTS already forces https. On the plain-http test server it made
+WebKit rewrite every script URL to `https://localhost`, which fails, so the page never rendered in
+WebKit. Found by CI.
 
 **Exceptions, and why:**
 
