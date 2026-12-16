@@ -19,7 +19,7 @@ served by `scripts/serve.mjs` with the production headers from `public/_headers`
 | Zero requests to other origins | 0 in every e2e test and in the 220-receipt benchmark | 0 | ✅ |
 | Offline (service worker + OCR) | passes in Chromium | passes | ✅ Chromium only |
 | e2e at 360 px, Chromium | 15 / 15 | all | ✅ |
-| e2e at 360 px, WebKit and Firefox | first CI run failed (2 real bugs, now fixed); rerun pending | all | ⏳ see "Cross-browser" |
+| e2e at 360 px, WebKit and Firefox | CI: all pass after 2 real bugs were fixed (42 passed, 3 skipped by design, all three browsers) | all | ✅ |
 | Accessibility (axe) | no serious or critical issues on each stage (Chromium) | 0 | ✅ |
 | JS before OCR (compressed) | **123.0 KB** (gzip) on first load | < 200 KB | ✅ |
 | LCP | **1.13 s** (slow 4G and 4× CPU emulation, cold cache, median of 3) | < 2.5 s | ✅ emulated, **not a phone** |
@@ -186,9 +186,9 @@ text; hostile files; axe on each stage; keyboard only; offline OCR (Chromium).
 
 | Browser | Result | Where |
 |---|---|---|
-| Chromium | **15 / 15 passed** | local, 16 Dec |
-| WebKit | First CI run: **all failed**. The page never rendered (see below). Fix pushed; rerun pending | CI |
-| Firefox | First CI run: **7 failed, 5 passed**, offline test skipped (Chromium only). Paste box never opened (see below). Fix pushed; rerun pending | CI |
+| Chromium | **15 / 15 passed** | local and CI, 16 Dec |
+| WebKit | First CI run: **all failed**; the page never rendered (see below). After the fix: **13 passed**, keyboard test and offline test skipped by design | CI [run 49855593692](https://github.com/Emediong-Etuk/debited/actions/runs/49855593692) |
+| Firefox | First CI run: **7 failed, 5 passed**; the paste box never opened (see below). After the fix: **14 passed**, offline test skipped (Chromium only) | same run |
 
 WebKit and Firefox cannot be installed in the build container (download hosts blocked), so CI is where
 they run.

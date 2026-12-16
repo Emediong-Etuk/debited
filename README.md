@@ -108,8 +108,8 @@ See [docs/TEST_REPORT.md](docs/TEST_REPORT.md) for every number, failure, device
   both fixed.
 - OCR on 220 synthetic SAMPLE receipts: 95.0% exact. 4 read all 30 digits wrong; none of them could be
   confirmed without a warning on screen. Real receipts: none yet.
-- End-to-end at 360 px in Chromium: 15/15, including offline OCR with zero network responses. WebKit and
-  Firefox run in CI.
+- End-to-end at 360 px: all pass in Chromium, WebKit and Firefox (CI), including offline OCR with zero
+  network responses (Chromium).
 - First load: 123 KB of compressed JS; LCP 1.13 s under slow-4G emulation. Not yet measured on a real phone.
 
 ## Real-world results
