@@ -93,7 +93,7 @@ export function DigitSplit({ digits, readDigits, doubt, result, onChange }: Prop
                 <button
                   type="button"
                   className="group-btn"
-                  aria-label={`${g.name}: ${part.trim().split('').join(' ')}. Edit`}
+                  aria-label={`${part.trim()} (${g.name}: ${part.trim().split('').join(' ')}). Edit`}
                   onClick={() => {
                     setDraft(part.trim());
                     setEditing(gi);
