@@ -1,0 +1,14 @@
+{
+  "$comment": "NIP 6-digit institution codes. 'cross-checked' = seen in at least two independent sources. 'single-source' = one source only; shown with a caution. Every entry must say where it came from. See docs/GATES.md and docs/DATA.md.",
+  "checked": "2026-12-16",
+  "institutions": [
+    { "code": "000003", "name": "First City Monument Bank", "short": "FCMB", "kind": "bank", "status": "cross-checked", "sources": ["owner-research-2026-12-16"] },
+    { "code": "000004", "name": "United Bank for Africa", "short": "UBA", "kind": "bank", "status": "cross-checked", "sources": ["owner-research-2026-12-16"] },
+    { "code": "000013", "name": "Guaranty Trust Bank", "short": "GTBank", "kind": "bank", "status": "cross-checked", "sources": ["owner-research-2026-12-16"] },
+    { "code": "000014", "name": "Access Bank", "short": "Access", "kind": "bank", "status": "cross-checked", "sources": ["owner-research-2026-12-16"] },
+    { "code": "090267", "name": "Kuda Microfinance Bank", "short": "Kuda", "kind": "mfb", "status": "cross-checked", "sources": ["owner-research-2026-12-16"] },
+    { "code": "090405", "name": "Moniepoint Microfinance Bank", "short": "Moniepoint", "kind": "mfb", "status": "cross-checked", "sources": ["owner-research-2026-12-16", "monnify-webhook-docs-sample-2023-06-26"] },
+    { "code": "100004", "name": "OPay Digital Services", "short": "OPay", "kind": "mmo", "status": "cross-checked", "sources": ["owner-research-2026-12-16"] },
+    { "code": "100033", "name": "PalmPay", "short": "PalmPay", "kind": "mmo", "status": "cross-checked", "sources": ["owner-research-2026-12-16"] }
+  ]
+}
