@@ -27,7 +27,8 @@ const LABELLED: [SensitiveKind, RegExp][] = [
   ['cvv', /\b(cvv2?|cvc2?|security\s?code)\b\s*(?:is|[:=#-])?\s*\d{3,4}\b/gi],
   ['bvn', /\b(bvn|bank\s?verification\s?number)\b\s*(?:is|no\.?|number)?\s*[:=#-]?\s*\d[\d\s]{9,13}\d/gi],
   ['nin', /\b(nin|national\s?identification\s?number)\b\s*(?:is|no\.?|number)?\s*[:=#-]?\s*\d[\d\s]{9,13}\d/gi],
-  ['card', /\b(card\s?(?:no\.?|number)|pan)\b\s*[:=#-]?\s*\d[\d\s-]{11,22}\d/gi],
+  // 'no.' ends in a full stop, so a plain \b after it would never match: 'card no. 5399…' would slip through.
+  ['card', /\b(card\s?(?:no\.|no\b|number\b)|pan\b)\s*[:=#-]?\s*\d[\d\s-]{11,22}\d/gi],
 ];
 
 export function luhn(digits: string): boolean {
