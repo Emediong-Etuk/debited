@@ -24,7 +24,7 @@ served by `scripts/serve.mjs` with the production headers from `public/_headers`
 | JS before OCR (compressed) | **123.0 KB** (gzip) on first load | < 200 KB | ✅ |
 | LCP | **1.13 s** (slow 4G and 4× CPU emulation, cold cache, median of 3) | < 2.5 s | ✅ emulated, **not a phone** |
 | OCR time per receipt | median **1.36 s**, p95 1.40 s (container CPU) | < 6 s | ✅ container, **not a phone** |
-| `npm run verify` against the local build | all checks pass (clean rebuild reproduces all 47 files) | all pass | ✅ local. **No live URL yet** |
+| `npm run verify` against https://debited.pages.dev | all checks pass on 5f15ed3: clean rebuild reproduces all 47 files, headers, live vectors, 0 third-party requests, data gate ([deploy run](https://github.com/Emediong-Etuk/debited/actions/runs/49880973804)) | all pass | ✅ live |
 | `npm audit` | 0 vulnerabilities (production and dev) | 0 high | ✅ |
 | Email clients (Gmail, Outlook, iOS Mail opening the mailto link) | **not tested** | each | ❌ needs a phone |
 | 5 people using it | **none yet** | 5 | ❌ needs the owner |
@@ -219,6 +219,7 @@ offline straight after the first visit cached a redirected response, which a nav
 offline reload failed with `net::ERR_FAILED`. The local server now redirects like Pages does. A new e2e
 test ("offline straight after the first visit") failed on the old service worker and passes on the fix,
 which caches the shell under `/`. `verify` now compares `index.html` with what `/` serves.
+After that fix was merged (5f15ed3), the deploy and the live `verify` passed with no failures.
 
 ## 8. Performance
 
