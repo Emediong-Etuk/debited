@@ -27,7 +27,7 @@ time compared with what the receipt prints. Results go in the table below and re
 
 Source: the owner, 16 Dec 2026, from the owner's own receipt screenshots, reported as app, whether a session ID was
 present, and the time. The screenshots themselves are not in the repo. Times are copied exactly as reported.
-Lagos time. "not reported" means the owner did not give that value; nothing has been filled in.
+"Not reported" means the owner did not give that value; nothing has been filled in.
 
 Note on #4: the owner gave two times, 09:28:36 ("time debited") and 09:28:33 ("time printed"). Which field on
 the receipt each one comes from is one of the open questions.
