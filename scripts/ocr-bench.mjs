@@ -33,8 +33,14 @@ for (const item of manifest) {
   let doubt = 0;
   let unconfirmed = false;
   let confirmEnabled = false;
+  let refused = '';
   try {
-    await page.getByRole('heading', { name: 'Do these match your receipt?' }).waitFor({ timeout: 60_000 });
+    // Either the check sheet, or the app's own "couldn't find it" message (an honest answer, not a hang).
+    await page.waitForSelector('h2#check-title, [role=alert]', { timeout: 60_000 });
+    if ((await page.locator('h2#check-title').count()) === 0) {
+      refused = (await page.locator('[role=alert]').first().innerText()).slice(0, 160);
+      throw new Error('refused');
+    }
     checkSheet = true;
     got = (await page.$$eval('.group-digits', (els) => els.map((e) => e.textContent ?? '').join(''))).replace(/[^0-9]/g, '');
     doubt = await page.locator('.d.doubt').count();
@@ -46,7 +52,7 @@ for (const item of manifest) {
   const ms = Date.now() - t0;
   const exact = got === item.id;
   const silentWrong = !exact && got.length === 30;
-  rows.push({ name: item.name, real: !!item.real, expected: item.id, got, exact, silentWrong, checkSheet, doubt, unconfirmed, confirmEnabled, ms, ...(item.dark !== undefined ? { dark: item.dark, wrap: item.wrap, spaced: item.spaced, jpeg: item.jpeg, decoy: item.decoy } : {}) });
+  rows.push({ name: item.name, real: !!item.real, expected: item.id, got, exact, silentWrong, checkSheet, refused, doubt, unconfirmed, confirmEnabled, ms, ...(item.dark !== undefined ? { dark: item.dark, wrap: item.wrap, spaced: item.spaced, jpeg: item.jpeg, decoy: item.decoy } : {}) });
   process.stdout.write(exact ? '.' : silentWrong ? 'W' : got ? 'x' : '0');
 }
 await browser.close();
@@ -64,6 +70,10 @@ function summary(list) {
     silentWrongRate: n ? +(sw.length / n).toFixed(4) : null,
     silentWrongFlagged: sw.filter((r) => r.doubt > 0 || r.unconfirmed).length,
     silentWrongBehindConfirm: sw.filter((r) => r.checkSheet).length,
+    // Could the user tap "These match" on it at all? (An invalid code or date keeps the button disabled.)
+    silentWrongConfirmable: sw.filter((r) => r.confirmEnabled).length,
+    // The dangerous case: wrong, confirmable, and nothing on screen said to look closer.
+    silentWrongConfirmableUnflagged: sw.filter((r) => r.confirmEnabled && r.doubt === 0 && !r.unconfirmed).length,
     nothingRead: list.filter((r) => !r.got).length,
     otherWrong: list.filter((r) => r.got && !r.exact && !r.silentWrong).length,
     medianMs: times[Math.floor(n / 2)] ?? null,
