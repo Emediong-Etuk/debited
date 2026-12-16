@@ -23,13 +23,13 @@ export type Side = 'sender' | 'recipient';
 
 export interface CaseEvents {
   /** When the user says they sent the complaint to their bank. */
-  complaintSentAt?: number;
+  complaintSentAt?: number | undefined;
   /** When the user recorded an acknowledgement from the bank. */
-  acknowledgedAt?: number;
+  acknowledgedAt?: number | undefined;
   /** A tracking number the bank gave. Counts as an acknowledgement. */
-  trackingNumber?: string;
+  trackingNumber?: string | undefined;
   /** When the user marked the case resolved. */
-  resolvedAt?: number;
+  resolvedAt?: number | undefined;
 }
 
 export type DeadlineKey = 'reversal' | 'credit' | 'pending' | 'ack' | 'escalate';
