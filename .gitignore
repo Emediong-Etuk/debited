@@ -12,3 +12,4 @@ private/
 # Copied from node_modules at build time (scripts/copy-assets.mjs); not committed.
 public/ocr/
 public/pdf/
+tests/fixtures/synthetic/
