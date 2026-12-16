@@ -7,7 +7,7 @@
 **Drop in your transfer receipt: Debited reads the 30 digits on your phone, shows which bank sent it and the
 exact second, tells you which deadline has passed, and opens a finished complaint to the right bank.**
 
-- **Live:** not deployed yet (waiting on hosting access). It will be linked here.
+- **Live:** https://debited.pages.dev ([try the sample](https://debited.pages.dev/?sample=1), [take the tour](https://debited.pages.dev/?tour=1), [proof](https://debited.pages.dev/proof))
 - **2-minute video:** not recorded yet. It will be linked here and on `/proof`.
 
 Built for Zura Hack: Beta Edition, Track 2 (Fintech and payments), 16–20 December 2026.
@@ -91,12 +91,16 @@ npm run build && node scripts/serve.mjs dist
 3. **The live files are this code:**
 
    ```bash
-   npm run verify -- --url https://<live-site>
+   npm run verify -- --url https://debited.pages.dev
    ```
 
    This rebuilds the commit named in `/build-info.json` from scratch and compares every file's SHA-256. It also
    checks the security headers, decodes the public vectors on the live `/proof` page, and runs the data gate.
    It prints PASS or FAIL per line.
+
+   Every push to `main` that passes CI is deployed by
+   [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which then runs this same check against
+   the live site. A failed check fails the deploy run.
 
 ## Test results
 

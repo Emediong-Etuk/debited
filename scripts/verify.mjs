@@ -1,6 +1,6 @@
 // Verify a deployed Debited yourself.
 //
-//   npm run verify -- --url https://debited.example
+//   npm run verify -- --url https://debited.pages.dev
 //   npm run verify -- --url http://localhost:4173 --no-rebuild   (skip the clean rebuild)
 //
 // 1. Fetches /build-info.json, checks out that commit in a scratch git worktree, runs a clean build
