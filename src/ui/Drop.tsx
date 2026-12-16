@@ -40,7 +40,10 @@ export function Drop({ onText, onFile, onSample, onManual, busy, error }: Props)
     return () => document.removeEventListener('paste', onPaste);
   }, [onFile, onText]);
 
+  // Open the paste box at once, then try the clipboard in the background. Some browsers (Firefox) show their
+  // own paste prompt and leave the read pending until it is answered, so nothing may wait on it.
   const tryClipboard = async () => {
+    setShowPaste(true);
     try {
       if (navigator.clipboard && 'read' in navigator.clipboard) {
         const items = await navigator.clipboard.read();
@@ -59,9 +62,8 @@ export function Drop({ onText, onFile, onSample, onManual, busy, error }: Props)
         return;
       }
     } catch {
-      /* permission refused or unsupported: fall through to the box */
+      /* permission refused or unsupported: the box is already open */
     }
-    setShowPaste(true);
   };
 
   return (
