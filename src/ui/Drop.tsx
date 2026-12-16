@@ -96,6 +96,9 @@ export function Drop({ onText, onFile, onSample, onManual, busy, error }: Props)
         <button type="button" className="btn" onClick={tryClipboard} disabled={!!busy}>
           Paste
         </button>
+        <button type="button" className="btn" onClick={onManual} disabled={!!busy}>
+          Enter the details yourself
+        </button>
         <button type="button" className="btn" onClick={onSample} disabled={!!busy}>
           Try a sample
         </button>
@@ -144,10 +147,7 @@ export function Drop({ onText, onFile, onSample, onManual, busy, error }: Props)
         </div>
       )}
       <p className="note" style={{ marginTop: 14, marginBottom: 0 }}>
-        No session ID on your receipt?{' '}
-        <button type="button" className="btn quiet" onClick={onManual}>
-          Enter the details yourself
-        </button>
+        No session ID on your receipt? Many receipts show only a transaction ID. Enter the details yourself instead.
       </p>
     </section>
   );

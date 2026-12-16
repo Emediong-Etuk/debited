@@ -94,7 +94,7 @@ export function Tool({ sampleOnLoad = false, tour = false }: { sampleOnLoad?: bo
       if (!digits) {
         setError(
           (notes ? notes + ' ' : '') +
-            "We couldn't find a 30-digit session ID. Check the receipt, try a clearer screenshot, or enter the details yourself.",
+            "We couldn't find a 30-digit session ID. If your receipt shows one, try a clearer screenshot. Receipts for transfers inside one bank or app usually have none, only a transaction ID. If the money went to a different bank, enter the details yourself.",
         );
         return;
       }

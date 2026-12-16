@@ -401,6 +401,10 @@ a {
   font-weight: 500;
   font-size: 14px;
 }
+.sides .btn[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--white);
+}
 
 /* ---------- status ---------- */
 .status {
