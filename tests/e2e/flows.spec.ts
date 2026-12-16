@@ -116,6 +116,22 @@ test('the sample can never send', async ({ page }) => {
   await done();
 });
 
+test('?tour=1 walks 5 steps over the SAMPLE case and closes', async ({ page }) => {
+  const done = await guard(page);
+  await page.goto('/?tour=1');
+  const titles: string[] = [];
+  for (let i = 0; i < 5; i++) {
+    const title = page.locator('.driver-popover-title');
+    await expect(title).toHaveText(new RegExp(`^${i + 1} of 5`));
+    titles.push(await title.innerText());
+    await page.locator('.driver-popover-next-btn').click();
+  }
+  expect(titles).toHaveLength(5);
+  await expect(page.locator('.driver-popover')).toHaveCount(0);
+  await expect(page.getByText('SAMPLE').first()).toBeVisible();
+  await done();
+});
+
 test('unknown code still shows the time and continues to the manual bank pick', async ({ page }) => {
   const done = await guard(page);
   await page.goto('/');
@@ -164,6 +180,25 @@ test('manual path without a session ID', async ({ page }) => {
   const preview = page.getByLabel('Complaint preview');
   await expect(preview).toContainText('Reference: FT26120112345');
   await expect(preview).toContainText('Tue 1 Dec 2026, 10:22:03 WAT');
+  await done();
+});
+
+test('inside 24 hours: advise waiting, show time left, and never say the time has passed', async ({ page }) => {
+  const done = await guard(page);
+  await page.clock.install({ time: new Date('2026-12-16T10:00:00Z') }); // 11:00 in Lagos
+  await page.goto('/');
+  await pasteText(page, '090405261216090000067844645188'); // sent 09:00 Lagos, 2 hours earlier
+  await page.getByRole('button', { name: 'These match' }).click();
+  await page.getByRole('button', { name: /^I sent it/ }).click();
+  await expect(page.locator('.stamp')).toHaveCount(0);
+  await expect(page.getByRole('note')).toContainText(/The 24-hour window is still open: (22 hours|21 hours 59 minutes) left, until Thu 17 Dec, 09:00\./);
+  await expect(page.getByRole('note')).toContainText("don't send the money again");
+  const preview = page.getByLabel('Complaint preview');
+  await expect(preview).toContainText('That time ends Thu 17 Dec 2026, 09:00:00 WAT.');
+  await expect(preview).not.toContainText('has passed');
+  await page.clock.fastForward(22 * 3600 * 1000 + 1000);
+  await expect(preview).toContainText('That time has passed.');
+  await expect(page.getByRole('note')).toHaveCount(0);
   await done();
 });
 

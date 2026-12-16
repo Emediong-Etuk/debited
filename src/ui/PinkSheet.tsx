@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { CaseRecord } from '../state/caseModel';
 import { buildComplaint, buildMailto, emailAsText, type CaseInput, type Email } from '../core/complaint';
-import { formatWhen, parseNaira, formatNaira } from '../core/format';
+import { formatDuration, formatWhen, parseNaira, formatNaira } from '../core/format';
+import { CREDIT_WINDOW, REVERSAL_WINDOW } from '../core/deadlines';
 import { buildIcs, complaintReminders } from '../core/ics';
 import { contactFor } from '../data/contacts';
 import { ruleById } from '../data/rules';
@@ -120,7 +121,9 @@ export function PinkSheet({ c, now, receipt, onChange, onSent, onUnsend }: Props
   const [amountText, setAmountText] = useState(c.amountKobo !== undefined ? formatNaira(c.amountKobo) : '');
   const side = c.side ?? 'sender';
   const rule = ruleById(side === 'sender' ? 'nip-reversal-24h' : 'nip-credit-4min');
-  const email = buildComplaint(toCaseInput(c), rule);
+  const email = buildComplaint(toCaseInput(c), rule, now);
+  const windowEnds = c.sentAt + (side === 'sender' ? REVERSAL_WINDOW : CREDIT_WINDOW);
+  const windowOpen = now >= c.sentAt && now < windowEnds;
   const contact = contactFor(c.complaintBankCode);
   const bank = c.complaintBankName || 'your bank';
   const sent = c.events.complaintSentAt;
@@ -209,6 +212,13 @@ export function PinkSheet({ c, now, receipt, onChange, onSent, onUnsend }: Props
           ) : (
             <p className="warn">
               We have not yet checked an email address for {bank} on its own website, so we will not guess one. Send this through the complaint or help option in your bank's app, or to an address you found on the bank's own website.
+            </p>
+          )}
+          {windowOpen && (
+            <p className="warn" role="note">
+              {side === 'sender'
+                ? `The 24-hour window is still open: ${formatDuration(windowEnds - now)} left, until ${formatWhen(windowEnds, now)}. Most failed transfers reverse by then. Wait before you send this, and don't send the money again.`
+                : `The 4-minute window is still open: ${formatDuration(windowEnds - now)} left. Check your own bank app after ${formatWhen(windowEnds, now)} before you send this.`}
             </p>
           )}
           <SendActions email={email} sample={c.sample} receipt={receipt} label="Complaint" />

@@ -18,6 +18,7 @@ import { ACK_WINDOW, RESOLVE_WINDOW } from '../../src/core/deadlines';
 
 const RULE = { instrument: 'Regulation on Instant (Inter-bank) Electronic Funds Transfer Services in Nigeria', section: 's.11, item 1', effective: '2018-10-02' };
 const SENT = Date.UTC(2026, 11, 15, 9, 22, 3);
+const LATE = SENT + 2 * 86_400_000;
 const base: CaseInput = {
   side: 'sender',
   sessionId: '090405261215102203067844645188',
@@ -33,7 +34,7 @@ const base: CaseInput = {
 };
 
 describe('complaint, Case A', () => {
-  const e = buildComplaint(base, RULE);
+  const e = buildComplaint(base, RULE, LATE);
   it('addressed to the verified address', () => expect(e.to).toBe('help@example.com'));
   it('subject names the failure and the ID', () => expect(e.subject).toBe('Complaint: failed transfer not reversed – session ID 090405261215102203067844645188'));
   it('body carries the grouped ID, exact time, amount and masked account', () => {
@@ -54,12 +55,12 @@ describe('complaint, Case A', () => {
   });
   it('tells the user to attach the receipt', () => expect(e.body).toMatch(/attached the transfer receipt/));
   it('full account only when asked', () => {
-    expect(buildComplaint({ ...base, showFullAccount: true }, RULE).body).toContain('0123456789');
+    expect(buildComplaint({ ...base, showFullAccount: true }, RULE, LATE).body).toContain('0123456789');
   });
 });
 
 describe('complaint, Case B', () => {
-  const e = buildComplaint({ ...base, side: 'recipient', complaintBank: 'Kuda Microfinance Bank', counterpartyBank: undefined }, RULE);
+  const e = buildComplaint({ ...base, side: 'recipient', complaintBank: 'Kuda Microfinance Bank', counterpartyBank: undefined }, RULE, LATE);
   it('asks to confirm, then apply or state in writing', () => {
     expect(e.subject).toMatch(/incoming transfer not credited/);
     expect(e.body).toMatch(/Confirm whether you received this credit/);
@@ -72,12 +73,12 @@ describe('complaint, Case B', () => {
 
 describe('manual path and missing data', () => {
   it('reference instead of session ID', () => {
-    const e = buildComplaint({ ...base, sessionId: undefined, reference: 'FT2612\r\nBcc: x@evil.test' }, RULE);
+    const e = buildComplaint({ ...base, sessionId: undefined, reference: 'FT2612\r\nBcc: x@evil.test' }, RULE, LATE);
     expect(e.body).toContain('Reference: FT2612 Bcc: x@evil.test');
     expect(e.subject).toBe('Complaint: failed transfer not reversed');
   });
   it('nothing known still gives a usable complaint', () => {
-    const e = buildComplaint({ side: 'sender', sentAt: SENT, complaintBank: '', sample: false }, RULE);
+    const e = buildComplaint({ side: 'sender', sentAt: SENT, complaintBank: '', sample: false }, RULE, LATE);
     expect(e.to).toBeNull();
     expect(e.body).toMatch(/Dear my bank Customer Care/);
     expect(e.body).toContain('Reference: not shown on my receipt');
@@ -86,7 +87,7 @@ describe('manual path and missing data', () => {
 
 describe('sample mode can never reach a bank', () => {
   it('no address, SAMPLE in subject and body', () => {
-    const e = buildComplaint({ ...base, sample: true }, RULE);
+    const e = buildComplaint({ ...base, sample: true }, RULE, LATE);
     expect(e.to).toBeNull();
     expect(e.subject.startsWith('[SAMPLE]')).toBe(true);
     expect(e.body.startsWith('SAMPLE. NOT A REAL COMPLAINT.')).toBe(true);
@@ -99,7 +100,7 @@ describe('sample mode can never reach a bank', () => {
 
 describe('header injection', () => {
   it('CRLF in names and subject cannot add headers', () => {
-    const e = buildComplaint({ ...base, complaintBank: 'Bank\r\nBcc: thief@evil.test', counterpartyName: 'A\nB' }, RULE);
+    const e = buildComplaint({ ...base, complaintBank: 'Bank\r\nBcc: thief@evil.test', counterpartyName: 'A\nB' }, RULE, LATE);
     expect(e.subject).not.toMatch(/[\r\n]/);
     const { url } = buildMailto({ ...e, subject: 'Hi\r\nBcc: thief@evil.test' });
     expect(url).not.toMatch(/[\r\n]/);
@@ -109,7 +110,7 @@ describe('header injection', () => {
   });
   it('an unsafe address is dropped, not encoded', () => {
     expect(buildMailto({ to: 'a@b.com?bcc=c@d.com', subject: 's', body: 'b' }).url.startsWith('mailto:?subject=')).toBe(true);
-    expect(buildComplaint({ ...base, complaintEmail: 'x@y.com\r\nBcc: z@w.com' }, RULE).to).toBeNull();
+    expect(buildComplaint({ ...base, complaintEmail: 'x@y.com\r\nBcc: z@w.com' }, RULE, LATE).to).toBeNull();
   });
   it.each(['a@b.com', 'cfc@example.ng', 'first.last+tag@sub.example.com.ng'])('%s is safe', (s) => expect(isSafeEmail(s)).toBe(true));
   it.each(['', 'a', 'a@b', 'a b@c.com', 'a@b.com,c@d.com', 'a@b.com?x', '<a@b.com>', 'a@b.com\n'])('%j is not', (s) => expect(isSafeEmail(s)).toBe(false));
@@ -120,7 +121,7 @@ describe('header injection', () => {
   it('property: no subject or URL ever contains CR or LF', () => {
     fc.assert(
       fc.property(fc.string(), fc.string(), fc.string(), (bank, name, ref) => {
-        const e = buildComplaint({ ...base, complaintBank: bank, counterpartyName: name, reference: ref, sessionId: undefined }, RULE);
+        const e = buildComplaint({ ...base, complaintBank: bank, counterpartyName: name, reference: ref, sessionId: undefined }, RULE, LATE);
         const { url } = buildMailto(e);
         return !/[\r\n]/.test(e.subject) && !/[\r\n]/.test(url) && url.length <= MAILTO_LIMIT;
       }),
@@ -131,14 +132,14 @@ describe('header injection', () => {
 
 describe('mailto length', () => {
   it('normal complaint fits unshortened', () => {
-    const m = buildMailto(buildComplaint(base, RULE));
+    const m = buildMailto(buildComplaint(base, RULE, LATE));
     expect(m.shortened).toBe(false);
     expect(m.url.length).toBeLessThanOrEqual(MAILTO_LIMIT);
     expect(decodeURIComponent(m.url.split('&body=')[1] as string)).toContain('Session ID: 090405');
   });
   it('longest names still fit under the limit, shortened at a line boundary with a note', () => {
     const long = 'Very Long Microfinance Bank and Payment Service Bank Limited of Nigeria '.repeat(3);
-    const m = buildMailto(buildComplaint({ ...base, complaintBank: long, counterpartyName: long, counterpartyBank: long, customerName: long }, RULE));
+    const m = buildMailto(buildComplaint({ ...base, complaintBank: long, counterpartyName: long, counterpartyBank: long, customerName: long }, RULE, LATE));
     expect(m.url.length).toBeLessThanOrEqual(MAILTO_LIMIT);
     if (m.shortened) expect(decodeURIComponent(m.url)).toMatch(/Paste the full text from Debited/);
   });

@@ -100,13 +100,17 @@ npm run build && node scripts/serve.mjs dist
 
 ## Test results
 
-See [docs/TEST_REPORT.md](docs/TEST_REPORT.md) for counts, failures, devices and dates. Summary so far:
+See [docs/TEST_REPORT.md](docs/TEST_REPORT.md) for every number, failure, device and date. In short (16 Dec):
 
-- 221 unit and property tests (10,000-run properties on the parser, deadlines and redaction), passing in four
+- 346 unit and property tests (10,000-run properties on the parser, deadlines and redaction), in four
   time zones.
-- End-to-end tests in Chromium at 360 px: both cases, manual entry, unknown code, sample (cannot send),
-  escalation locked and unlocked, hostile input, axe, keyboard, and offline OCR with zero network responses.
-- OCR benchmark on synthetic receipts: see the report. Real receipts: none yet.
+- Mutation score on `src/core`: 95.52% (Stryker). Writing tests for surviving mutants found two real bugs,
+  both fixed.
+- OCR on 220 synthetic SAMPLE receipts: 95.0% exact. 4 read all 30 digits wrong; none of them could be
+  confirmed without a warning on screen. Real receipts: none yet.
+- End-to-end at 360 px: all pass in Chromium, WebKit and Firefox (CI), including offline OCR with zero
+  network responses (Chromium).
+- First load: 123 KB of compressed JS; LCP 1.13 s under slow-4G emulation. Not yet measured on a real phone.
 
 ## Real-world results
 

@@ -33,11 +33,6 @@ export function formatDate(epochMs: number): string {
   return `${l.day} ${MONTHS[l.month - 1]} ${l.year}`;
 }
 
-/** "10:22" */
-export function formatClock(epochMs: number): string {
-  const l = toLagos(epochMs);
-  return `${p2(l.hour)}:${p2(l.minute)}`;
-}
 
 const unit = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 

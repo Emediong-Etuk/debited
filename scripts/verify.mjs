@@ -62,6 +62,12 @@ if (rebuild && /^[0-9a-f]{40}$/.test(info.commit)) {
     const liveNames = Object.keys(info.files).sort().join('\n');
     const localNames = Object.keys(local.files).sort().join('\n');
     line(liveNames === localNames, `live file list matches the clean build (${Object.keys(local.files).length} files)`);
+    if (liveNames !== localNames) {
+      const a = new Set(Object.keys(info.files));
+      const b = new Set(Object.keys(local.files));
+      for (const f of a) if (!b.has(f)) console.log(`      only live:  ${f}`);
+      for (const f of b) if (!a.has(f)) console.log(`      only clean: ${f}`);
+    }
   } catch (e) {
     line(false, `clean build of ${info.commit} failed: ${e.message}`);
   } finally {

@@ -1,0 +1,226 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`calendar file (golden) > two reminders, folded and escaped 1`] = `
+"BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Debited//Complaint reminders//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:case-1-ack@debited
+DTSTAMP:20261215T092203Z
+DTSTART:20261218T092203Z
+DURATION:PT15M
+SUMMARY:Debited: has Moniepoint Microfinance Bank acknowledged your complai
+ nt?
+DESCRIPTION:3 days since you complained. If Moniepoint Microfinance Bank ha
+ s given you no tracking number\\, open Debited: the CBN letter is now unloc
+ ked.
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Debited: has Moniepoint Microfinance Bank acknowledged your com
+ plaint?
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:case-1-escalate@debited
+DTSTAMP:20261215T092203Z
+DTSTART:20261229T092203Z
+DURATION:PT15M
+SUMMARY:Debited: is your Moniepoint Microfinance Bank complaint resolved?
+DESCRIPTION:14 days since you complained. If it is not resolved\\, open Debi
+ ted to write to the CBN.
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Debited: is your Moniepoint Microfinance Bank complaint resolve
+ d?
+END:VALARM
+END:VEVENT
+END:VCALENDAR
+"
+`;
+
+exports[`complaint and CBN letter wording (golden) > CBN letter, recipient, nothing optional 1`] = `
+{
+  "body": "Dear Sir/Madam,
+
+I am escalating a complaint against my bank about an incoming transfer that has not been credited to my account.
+
+Reference: not shown on my receipt
+Date and time: Tue 15 Dec 2026, 10:22:03 WAT
+Complaint sent to my bank: the date shown in my attached email
+Bank tracking number: none given
+
+I complained to my bank first, as the CBN asks. I have not received an acknowledgement or tracking number. The rule that applies is the Regulation on Instant (Inter-bank) Electronic Funds Transfer Services in Nigeria (2018), s.11, item 2.
+
+I have attached the transfer receipt and my complaint to the bank. Please help me get this resolved.
+
+Thank you.",
+  "subject": "Escalation: unresolved complaint against my bank",
+  "to": null,
+}
+`;
+
+exports[`complaint and CBN letter wording (golden) > CBN letter, sample 1`] = `
+{
+  "body": "SAMPLE. NOT A REAL COMPLAINT. DO NOT SEND.
+
+Dear Sir/Madam,
+
+I am escalating a complaint against Moniepoint Microfinance Bank about a failed transfer from my account that has not been reversed.
+
+Session ID: 090405 261215102203 067844645188
+Date and time: Tue 15 Dec 2026, 10:22:03 WAT
+Amount: ₦5,000.00
+From my account: ******6789
+To: Example Shop, OPay
+Complaint sent to Moniepoint Microfinance Bank: the date shown in my attached email
+Bank tracking number: none given
+
+I complained to Moniepoint Microfinance Bank first, as the CBN asks. I have not received an acknowledgement or tracking number. The rule that applies is the Regulation on Instant (Inter-bank) Electronic Funds Transfer Services in Nigeria (2018), s.11, item 1.
+
+I have attached the transfer receipt and my complaint to the bank. Please help me get this resolved.
+
+Thank you.
+A. Customer",
+  "subject": "[SAMPLE] Escalation: unresolved complaint against Moniepoint Microfinance Bank – session ID 090405261215102203067844645188",
+  "to": null,
+}
+`;
+
+exports[`complaint and CBN letter wording (golden) > CBN letter, sender 1`] = `
+{
+  "body": "Dear Sir/Madam,
+
+I am escalating a complaint against Moniepoint Microfinance Bank about a failed transfer from my account that has not been reversed.
+
+Session ID: 090405 261215102203 067844645188
+Date and time: Tue 15 Dec 2026, 10:22:03 WAT
+Amount: ₦5,000.00
+From my account: ******6789
+To: Example Shop, OPay
+Complaint sent to Moniepoint Microfinance Bank: Tue 15 Dec 2026, 11:22:03 WAT
+Bank tracking number: none given
+
+I complained to Moniepoint Microfinance Bank first, as the CBN asks. I have not received an acknowledgement or tracking number. The rule that applies is the Regulation on Instant (Inter-bank) Electronic Funds Transfer Services in Nigeria (2018), s.11, item 1.
+
+I have attached the transfer receipt and my complaint to the bank. Please help me get this resolved.
+
+Thank you.
+A. Customer",
+  "subject": "Escalation: unresolved complaint against Moniepoint Microfinance Bank – session ID 090405261215102203067844645188",
+  "to": "cpd@example.org",
+}
+`;
+
+exports[`complaint and CBN letter wording (golden) > recipient, full 1`] = `
+{
+  "body": "Dear Access Bank Customer Care,
+
+I am writing to complain about an incoming transfer of ₦5,000.00 to my account on Tue 15 Dec 2026. The sender's receipt shows it was sent, but it has not been credited to my account.
+
+Session ID: 090405 261215102203 067844645188
+Date and time: Tue 15 Dec 2026, 10:22:03 WAT
+Amount: ₦5,000.00
+To my account: ******6789
+From: Example Shop, Moniepoint Microfinance Bank
+
+The Regulation on Instant (Inter-bank) Electronic Funds Transfer Services in Nigeria (2018), s.11, item 2 requires an inward NIP transfer to be applied to the beneficiary's account within 4 minutes. That time has passed.
+
+Please:
+1. Confirm whether you received this credit through NIP.
+2. If you did, apply it to my account. If you did not, please state that in writing so I can follow up with the sender.
+3. Send me a complaint tracking number.
+
+I have attached the transfer receipt.
+
+Thank you.
+A. Customer",
+  "subject": "Complaint: incoming transfer not credited – session ID 090405261215102203067844645188",
+  "to": "help@example.com",
+}
+`;
+
+exports[`complaint and CBN letter wording (golden) > sample 1`] = `
+{
+  "body": "SAMPLE. NOT A REAL COMPLAINT. DO NOT SEND.
+
+Dear Moniepoint Microfinance Bank Customer Care,
+
+I am writing to complain about a transfer of ₦5,000.00 from my account on Tue 15 Dec 2026. My account was debited, but the beneficiary says the money did not arrive, and it has not been reversed to me.
+
+Session ID: 090405 261215102203 067844645188
+Date and time: Tue 15 Dec 2026, 10:22:03 WAT
+Amount: ₦5,000.00
+From my account: ******6789
+To: Example Shop, OPay
+
+The Regulation on Instant (Inter-bank) Electronic Funds Transfer Services in Nigeria (2018), s.11, item 1 requires a failed NIP transfer to be reversed to the customer within 24 hours. That time has passed.
+
+Please:
+1. Trace this transfer using the session ID above.
+2. Either complete it to the beneficiary or reverse it to my account.
+3. Send me a complaint tracking number.
+
+I have attached the transfer receipt.
+
+Thank you.
+A. Customer",
+  "subject": "[SAMPLE] Complaint: failed transfer not reversed – session ID 090405261215102203067844645188",
+  "to": null,
+}
+`;
+
+exports[`complaint and CBN letter wording (golden) > sender, full 1`] = `
+{
+  "body": "Dear Moniepoint Microfinance Bank Customer Care,
+
+I am writing to complain about a transfer of ₦5,000.00 from my account on Tue 15 Dec 2026. My account was debited, but the beneficiary says the money did not arrive, and it has not been reversed to me.
+
+Session ID: 090405 261215102203 067844645188
+Date and time: Tue 15 Dec 2026, 10:22:03 WAT
+Amount: ₦5,000.00
+From my account: ******6789
+To: Example Shop, OPay
+
+The Regulation on Instant (Inter-bank) Electronic Funds Transfer Services in Nigeria (2018), s.11, item 1 requires a failed NIP transfer to be reversed to the customer within 24 hours. That time has passed.
+
+Please:
+1. Trace this transfer using the session ID above.
+2. Either complete it to the beneficiary or reverse it to my account.
+3. Send me a complaint tracking number.
+
+I have attached the transfer receipt.
+
+Thank you.
+A. Customer",
+  "subject": "Complaint: failed transfer not reversed – session ID 090405261215102203067844645188",
+  "to": "help@example.com",
+}
+`;
+
+exports[`complaint and CBN letter wording (golden) > sender, nothing optional 1`] = `
+{
+  "body": "Dear my bank Customer Care,
+
+I am writing to complain about a transfer from my account on Tue 15 Dec 2026. My account was debited, but the beneficiary says the money did not arrive, and it has not been reversed to me.
+
+Reference: not shown on my receipt
+Date and time: Tue 15 Dec 2026, 10:22:03 WAT
+
+The Regulation on Instant (Inter-bank) Electronic Funds Transfer Services in Nigeria (2018), s.11, item 1 requires a failed NIP transfer to be reversed to the customer within 24 hours. That time has passed.
+
+Please:
+1. Trace this transfer using the session ID above.
+2. Either complete it to the beneficiary or reverse it to my account.
+3. Send me a complaint tracking number.
+
+I have attached the transfer receipt.
+
+Thank you.",
+  "subject": "Complaint: failed transfer not reversed",
+  "to": null,
+}
+`;

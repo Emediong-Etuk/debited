@@ -40,7 +40,7 @@ interface Session {
   unconfirmed?: boolean | undefined;
 }
 
-export function Tool({ sampleOnLoad = false }: { sampleOnLoad?: boolean }) {
+export function Tool({ sampleOnLoad = false, tour = false }: { sampleOnLoad?: boolean; tour?: boolean }) {
   const [now, tick] = useNow();
   const [cases, setCases] = useState<CaseRecord[]>([]);
   const [current, setCurrent] = useState<CaseRecord | null>(null);
@@ -164,8 +164,23 @@ export function Tool({ sampleOnLoad = false }: { sampleOnLoad?: boolean }) {
   }, [start]);
 
   useEffect(() => {
-    if (sampleOnLoad) onSample();
-  }, [sampleOnLoad, onSample]);
+    if (sampleOnLoad || tour) onSample();
+  }, [sampleOnLoad, tour, onSample]);
+
+  useEffect(() => {
+    if (!tour) return;
+    // Wait for the sample to render and the digits to split, then load the tour on demand.
+    let cancelled = false;
+    const t = setTimeout(() => {
+      void import('./tour').then((m) => {
+        if (!cancelled) m.startTour();
+      });
+    }, 700);
+    return () => {
+      cancelled = true;
+      clearTimeout(t);
+    };
+  }, [tour]);
 
   const onManualDone = (m: ManualResult) => {
     const t = Date.now();
@@ -322,7 +337,7 @@ export function Tool({ sampleOnLoad = false }: { sampleOnLoad?: boolean }) {
               onUnsend={() => patch({ events: {} })}
             />
           ) : (
-            <section className="sheet pink under" aria-label="Pink copy, the bank's">
+            <section className="sheet pink under" data-tour="pink" aria-label="Pink copy, the bank's">
               <p>
                 <strong>Pink copy · the bank's.</strong> Your complaint, ready once you{' '}
                 {current.confirmed ? 'pick your side' : 'confirm the digits'}.
@@ -333,7 +348,7 @@ export function Tool({ sampleOnLoad = false }: { sampleOnLoad?: boolean }) {
           {current.confirmed && current.side ? (
             <YellowSheet c={current} now={now} receipt={s?.receipt} />
           ) : (
-            <section className="sheet yellow under" aria-label="Yellow copy, the CBN's">
+            <section className="sheet yellow under" data-tour="yellow" aria-label="Yellow copy, the CBN's">
               <p>
                 <strong>Yellow copy · the CBN's.</strong> Locked. It opens if your bank doesn't respond in time.
               </p>

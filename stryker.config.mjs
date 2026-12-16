@@ -12,7 +12,7 @@ export default {
   htmlReporter: { fileName: 'reports/mutation/mutation.html' },
   thresholds: { high: 90, low: 85, break: 85 },
   coverageAnalysis: 'perTest',
-  concurrency: 2,
+  concurrency: 3,
   timeoutMS: 20000,
   tempDirName: '.stryker-tmp',
   cleanTempDir: 'always',

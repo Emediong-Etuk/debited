@@ -8,7 +8,7 @@ export default defineConfig({
   retries: 0,
   reporter: [['list'], ['html', { open: 'never' }], ['json', { outputFile: 'reports/e2e.json' }]],
   use: { baseURL: `http://localhost:${PORT}`, trace: 'off' },
-  webServer: { command: `node scripts/serve.mjs dist`, env: { PORT: String(PORT) }, port: PORT, reuseExistingServer: false },
+  webServer: { command: `node scripts/serve.mjs ${process.env.E2E_DIST ?? 'dist'}`, env: { PORT: String(PORT) }, port: PORT, reuseExistingServer: false },
   projects: [
     { name: 'chromium-360', use: { ...devices['Desktop Chrome'], viewport: { width: 360, height: 800 } } },
     { name: 'webkit-360', use: { ...devices['Desktop Safari'], viewport: { width: 360, height: 800 } } },

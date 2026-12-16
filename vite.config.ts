@@ -93,6 +93,17 @@ function buildArtifacts(): Plugin {
           .map((p) => '/' + relative(outDir, p).split(sep).join('/'))
           .filter((p) => p !== '/build-info.json')
           .sort();
+      // The reader must ship with the site: a build without these would load, then fail on the first image.
+      const required = [
+        '/ocr/worker.min.js',
+        '/ocr/tesseract-core-lstm.wasm.js',
+        '/ocr/tesseract-core-simd-lstm.wasm.js',
+        '/ocr/tesseract-core-relaxedsimd-lstm.wasm.js',
+        '/ocr/eng.traineddata.gz',
+        '/pdf/pdf.worker.min.mjs',
+      ];
+      const missing = required.filter((f) => !files().includes(f));
+      if (missing.length) throw new Error(`build is missing ${missing.join(', ')}: run node scripts/copy-assets.mjs`);
       const precache = files().filter(
         (p) => !p.startsWith('/ocr/') && !p.startsWith('/pdf/') && p !== '/sw.js' && p !== '/_headers' && p !== '/_redirects' && !p.endsWith('.map') && !p.endsWith('.woff'),
       );
