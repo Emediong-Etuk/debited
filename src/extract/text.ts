@@ -37,6 +37,15 @@ const SESSION_LABEL = /session\s*(?:id|identifier|no\.?|number)?|sess(?:ion)?\.?
 /** Digit runs that may contain single spaces or hyphens between groups. */
 const RUN = /\d(?:[ \u00A0-]?\d)*/g;
 
+/**
+ * In two-column receipts the label wraps with the value: "Session 000013 240926201014 016825" then
+ * "ID 216699". A continuation line may start with such a label fragment, and nothing longer.
+ */
+const LABEL_TAIL = /^\s*(?:id|no\.?|number|ref\.?)?\s*[:#]?\s*$/i;
+function labelTail(line: string, firstDigitAt: number): boolean {
+  return LABEL_TAIL.test(line.slice(0, firstDigitAt));
+}
+
 function labelledBefore(text: string, index: number): boolean {
   const before = text.slice(Math.max(0, index - 60), index);
   return SESSION_LABEL.test(before);
@@ -63,8 +72,10 @@ export function extractFromText(input: string, now: number, lookup: InstitutionL
   // 1. Runs on one line.
   const lines = text.split(/\r\n|\r|\n/);
   let offset = 0;
+  const lineOffsets: number[] = [];
   const lineRuns: { start: number; end: number; raw: string; lineEnd: boolean; lineStart: boolean }[][] = [];
   for (const line of lines) {
+    lineOffsets.push(offset);
     const runs: { start: number; end: number; raw: string; lineEnd: boolean; lineStart: boolean }[] = [];
     for (const m of line.matchAll(RUN)) {
       const start = m.index ?? 0;
@@ -82,18 +93,50 @@ export function extractFromText(input: string, now: number, lookup: InstitutionL
     offset += line.length + 1;
   }
 
-  // 2. A run that ends one line joined with a run that starts the next (IDs wrap on narrow receipts).
-  for (let i = 0; i + 1 < lineRuns.length; i++) {
-    const tail = lineRuns[i]?.at(-1);
-    const head = lineRuns[i + 1]?.[0];
-    if (!tail || !head || !tail.lineEnd || !head.lineStart) continue;
-    const joined = normalize(tail.raw) + normalize(head.raw);
-    if (joined.length === SESSION_ID_LENGTH) push(tail.raw + '\n' + head.raw, tail.start, true);
-    // Three-line wrap.
-    const next = lineRuns[i + 2]?.[0];
-    if (joined.length < SESSION_ID_LENGTH && next && next.lineStart && (lineRuns[i + 1]?.length ?? 0) === 1 && head.lineEnd) {
-      const three = joined + normalize(next.raw);
-      if (three.length === SESSION_ID_LENGTH) push(tail.raw + '\n' + head.raw + '\n' + next.raw, tail.start, true);
+  // 2. Neighbouring runs on one line separated only by whitespace ("090405  230626180003  067844645188").
+  for (const runs of lineRuns) {
+    for (let a = 0; a < runs.length; a++) {
+      let joined = '';
+      for (let b = a; b < runs.length; b++) {
+        const gap = b > a ? text.slice(runs[b - 1]!.end, runs[b]!.start) : '';
+        if (b > a && !/^\s{1,6}$/.test(gap)) break;
+        joined += normalize(runs[b]!.raw);
+        if (joined.length > SESSION_ID_LENGTH) break;
+        if (b > a && joined.length === SESSION_ID_LENGTH) push(text.slice(runs[a]!.start, runs[b]!.end), runs[a]!.start, false);
+      }
+    }
+  }
+
+  // 3. Groups that end one line joined with groups that start the following lines (IDs wrap on narrow
+  // receipts, sometimes in spaced groups). Blank lines in between are skipped: OCR often puts one there.
+  type Run = (typeof lineRuns)[number][number];
+  const wsBetween = (x: Run, y: Run) => /^\s{1,6}$/.test(text.slice(x.end, y.start));
+  const nonEmpty = lineRuns.map((runs, i) => ({ runs, i })).filter((l) => l.runs.length > 0 || lines[l.i]!.trim() !== '');
+  for (let k = 0; k + 1 < nonEmpty.length; k++) {
+    const runs = nonEmpty[k]!.runs;
+    const last = runs.at(-1);
+    if (!last || !last.lineEnd) continue;
+    // every suffix of whitespace-separated groups that reaches the end of the line
+    for (let a = runs.length - 1; a >= 0; a--) {
+      if (a < runs.length - 1 && !wsBetween(runs[a]!, runs[a + 1]!)) break;
+      let joined = runs.slice(a).map((r) => normalize(r.raw)).join('');
+      let raw = text.slice(runs[a]!.start, last.end);
+      if (joined.length >= SESSION_ID_LENGTH) continue;
+      for (let j = k + 1; j < Math.min(nonEmpty.length, k + 4); j++) {
+        const next = nonEmpty[j]!.runs;
+        if (!next[0] || !(next[0].lineStart || labelTail(lines[nonEmpty[j]!.i]!, next[0].start - lineOffsets[nonEmpty[j]!.i]!))) break;
+        let b = 0;
+        let added = '';
+        for (; b < next.length; b++) {
+          if (b > 0 && !wsBetween(next[b - 1]!, next[b]!)) break;
+          added += normalize(next[b]!.raw);
+          if ((joined + added).length === SESSION_ID_LENGTH) push(raw + '\n' + text.slice(next[0].start, next[b]!.end), runs[a]!.start, true);
+          if ((joined + added).length >= SESSION_ID_LENGTH) break;
+        }
+        joined += added;
+        raw += '\n' + text.slice(next[0].start, next[Math.min(b, next.length - 1)]!.end);
+        if (joined.length >= SESSION_ID_LENGTH || b < next.length - 1 || !next.at(-1)!.lineEnd) break;
+      }
     }
   }
 

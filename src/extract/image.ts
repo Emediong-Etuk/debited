@@ -25,6 +25,8 @@ export interface ImageRead {
   fallbackDigits?: string | undefined;
   /** The second, digits-only pass could not confirm the reading. */
   unconfirmed?: boolean | undefined;
+  /** Raw digits from the second pass, for the benchmark. */
+  secondPass?: string | undefined;
 }
 
 let workerPromise: Promise<Worker> | null = null;
@@ -171,15 +173,16 @@ function lines(page: { blocks: { paragraphs: { lines: Line[] }[] }[] | null }): 
   return (page.blocks ?? []).flatMap((b) => b.paragraphs.flatMap((p) => p.lines));
 }
 
-/** Words that carry the chosen ID: digit-bearing words on lines whose digits appear in the ID. */
-export function idWords(all: Line[], id: string): Word[] {
-  const out: Word[] = [];
+/** Per line, the words that carry the chosen ID: digit-bearing words on lines whose digits appear in it. Top to bottom. */
+export function idLines(all: Line[], id: string): Word[][] {
+  const out: Word[][] = [];
   for (const line of all) {
     const words = line.words.filter((w) => (w.text.match(/\d/g)?.length ?? 0) >= 3);
     const digits = words.map((w) => w.text.replace(/\D/g, '')).join('');
-    if (digits.length >= 6 && (id.includes(digits) || digits.includes(id) || overlap(id, digits) >= 10)) out.push(...words);
+    const wrapEnd = digits.length >= 3 && (id.endsWith(digits) || id.startsWith(digits));
+    if (wrapEnd || (digits.length >= 6 && (id.includes(digits) || digits.includes(id) || overlap(id, digits) >= 10))) out.push(words);
   }
-  return out;
+  return out.sort((a, b) => (a[0]?.bbox.y0 ?? 0) - (b[0]?.bbox.y0 ?? 0)).slice(0, 3);
 }
 
 function overlap(a: string, b: string): number {
@@ -256,29 +259,33 @@ export async function readImage(file: Blob, now: number, progress: (m: string) =
 
   const target = extracted.best?.digits ?? fallbackDigits;
   if (!target) return { extracted };
-  const box = union(idWords(allLines, target).map((w) => w.bbox));
+  const parts = idLines(allLines, target);
+  const box = union(parts.flat().map((w) => w.bbox));
   if (!box) return { extracted, fallbackDigits };
 
   const stripCanvas = crop(page, box, 1);
   const strip = stripCanvas.toDataURL('image/png');
 
+  // Pass 2: each line of the ID on its own, at 3x, digits only, then joined in reading order.
   progress('Checking the digits a second time…');
-  const big = crop(page, box, 3);
-  await worker.setParameters({
-    tessedit_pageseg_mode: box.y1 - box.y0 > 2.2 * (allLines[0] ? allLines[0].bbox.y1 - allLines[0].bbox.y0 : 40) ? PSM.SINGLE_BLOCK : PSM.SINGLE_LINE,
-    tessedit_char_whitelist: '0123456789',
-  });
-  const second = await withTimeout(worker.recognize(big, {}, { text: true }), PASS_TIMEOUT_MS);
-  const digits2 = second.data.text.replace(/\D/g, '');
+  await worker.setParameters({ tessedit_pageseg_mode: PSM.SINGLE_LINE, tessedit_char_whitelist: '0123456789' });
+  let digits2 = '';
+  for (const words of parts) {
+    const lineBox = union(words.map((w) => w.bbox));
+    if (!lineBox) continue;
+    const second = await withTimeout(worker.recognize(crop(page, lineBox, 3), {}, { text: true }), PASS_TIMEOUT_MS);
+    digits2 += second.data.text.replace(/\D/g, '');
+  }
+  const secondPass = digits2;
 
   if (extracted.best) {
     // If pass 2 could not read 30 digits it confirms nothing: say so rather than show "no doubts".
-    if (digits2.length !== SESSION_ID_LENGTH) return { extracted, strip, fallbackDigits, unconfirmed: true };
-    return { extracted, strip, doubt: disagreements(extracted.best.digits, digits2), fallbackDigits };
+    if (digits2.length !== SESSION_ID_LENGTH) return { extracted, strip, fallbackDigits, unconfirmed: true, secondPass };
+    return { extracted, strip, doubt: disagreements(extracted.best.digits, digits2), fallbackDigits, secondPass };
   }
   // Pass 1 found no valid 30; pass 2 did. Use it, but mark every digit that pass 1 read differently.
   if (digits2.length === SESSION_ID_LENGTH) {
-    return { extracted, strip, doubt: fallbackDigits ? disagreements(fallbackDigits, digits2) : undefined, fallbackDigits: digits2 };
+    return { extracted, strip, doubt: fallbackDigits ? disagreements(fallbackDigits, digits2) : undefined, fallbackDigits: digits2, secondPass };
   }
-  return { extracted, strip, fallbackDigits, unconfirmed: true };
+  return { extracted, strip, fallbackDigits, unconfirmed: true, secondPass };
 }

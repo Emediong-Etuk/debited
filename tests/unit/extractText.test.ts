@@ -124,3 +124,33 @@ describe('fields', () => {
     ['nothing', undefined],
   ])('printed time %j', (t, at) => expect(findPrintedTime(t)).toBe(at));
 });
+
+describe('OCR-shaped text', () => {
+  it('joins a wrapped ID across a blank line', () => {
+    expect(ex('Session ID\n\n1000332408141355\n\n26056167508448\n').best?.digits).toBe('100033240814135526056167508448');
+  });
+  it('joins groups separated by wide spaces', () => {
+    expect(ex('Session ID   000013   240926201014    016825216699').best?.digits).toBe('000013240926201014016825216699');
+  });
+  it('does not join across a line that has words in it', () => {
+    expect(ex('0904052306261800\nRecipient\n03067844645188').best).toBeUndefined();
+  });
+  it('does not join groups separated by words', () => {
+    expect(ex('Ref 090405230626 and 180003067844645188').best).toBeUndefined();
+  });
+});
+
+describe('spaced and wrapped', () => {
+  it('three groups on one line, the end of the serial on the next', () => {
+    // Seen in real OCR output: the label wraps with the value in a two-column layout.
+    expect(ex('Session 000013 240926201014 016825\nID 216699').best?.digits).toBe('000013240926201014016825216699');
+    expect(ex('Session 000013 240926201014 016825\nRecipient 216699').best).toBeUndefined();
+    expect(ex('Session ID 000013 240926201014 016825\n216699').best?.digits).toBe('000013240926201014016825216699');
+  });
+  it('one group, then two groups on the next line', () => {
+    expect(ex('Session ID: 000013\n240926201014 016825216699').best?.digits).toBe('000013240926201014016825216699');
+  });
+  it('over three lines with a blank line', () => {
+    expect(ex('Session ID\n000013 2409\n\n26201014\n016825216699').best?.digits).toBe('000013240926201014016825216699');
+  });
+});
