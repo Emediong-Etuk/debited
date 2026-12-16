@@ -17,7 +17,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check:data": "node scripts/check-data.mjs",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "check": "tsc -b --noEmit && eslint . && vitest run"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
