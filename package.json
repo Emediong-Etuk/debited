@@ -18,7 +18,9 @@
     "test:watch": "vitest",
     "check:data": "node scripts/check-data.mjs",
     "verify": "node scripts/verify.mjs",
-    "check": "tsc -b --noEmit && eslint . && vitest run"
+    "check": "tsc -b --noEmit && eslint . && vitest run",
+    "prebuild": "node scripts/copy-assets.mjs",
+    "predev": "node scripts/copy-assets.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -27,6 +29,7 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
     "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
     "fast-check": "4.11.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.76.0",
@@ -34,7 +37,13 @@
     "vitest": "5.1.2"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/schibsted-grotesk": "5.3.1",
+    "@tesseract.js-data/eng": "1.0.0",
+    "motion": "15.0.3",
+    "pdfjs-dist": "6.5.438",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "tesseract.js": "7.0.0"
   }
 }
