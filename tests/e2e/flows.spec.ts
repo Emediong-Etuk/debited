@@ -183,6 +183,25 @@ test('manual path without a session ID', async ({ page }) => {
   await done();
 });
 
+test('inside 24 hours: advise waiting, show time left, and never say the time has passed', async ({ page }) => {
+  const done = await guard(page);
+  await page.clock.install({ time: new Date('2026-12-16T10:00:00Z') }); // 11:00 in Lagos
+  await page.goto('/');
+  await pasteText(page, '090405261216090000067844645188'); // sent 09:00 Lagos, 2 hours earlier
+  await page.getByRole('button', { name: 'These match' }).click();
+  await page.getByRole('button', { name: /^I sent it/ }).click();
+  await expect(page.locator('.stamp')).toHaveCount(0);
+  await expect(page.getByRole('note')).toContainText(/The 24-hour window is still open: (22 hours|21 hours 59 minutes) left, until Thu 17 Dec, 09:00\./);
+  await expect(page.getByRole('note')).toContainText("don't send the money again");
+  const preview = page.getByLabel('Complaint preview');
+  await expect(preview).toContainText('That time ends Thu 17 Dec 2026, 09:00:00 WAT.');
+  await expect(preview).not.toContainText('has passed');
+  await page.clock.fastForward(22 * 3600 * 1000 + 1000);
+  await expect(preview).toContainText('That time has passed.');
+  await expect(page.getByRole('note')).toHaveCount(0);
+  await done();
+});
+
 test('escalation: locked, then unlocked after 3 days without a tracking number', async ({ page }) => {
   const done = await guard(page);
   await page.clock.install({ time: new Date('2026-12-16T10:00:00Z') });

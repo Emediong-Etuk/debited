@@ -4,7 +4,7 @@
  * Never claims the transfer is real, failed or owed. Never says the user is owed ₦10,000.
  * The user sends it from their own account; nothing here sends anything.
  */
-import type { Side } from './deadlines';
+import { CREDIT_WINDOW, REVERSAL_WINDOW, type Side } from './deadlines';
 import { formatExact, formatNaira } from './format';
 import { groupForDisplay } from './sessionId';
 
@@ -104,7 +104,11 @@ function ruleCite(r: RuleRef): string {
   return `${r.instrument}${year}, ${r.section}`;
 }
 
-export function buildComplaint(c: CaseInput, rule: RuleRef): Email {
+/**
+ * The complaint to the user's own bank. `now` decides one sentence: the letter says the rule's time
+ * "has passed" only once it has, and otherwise names when it ends, so it never states something false.
+ */
+export function buildComplaint(c: CaseInput, rule: RuleRef, now: number): Email {
   const bank = oneLine(c.complaintBank) || 'my bank';
   const amount = c.amountKobo !== undefined ? ` of ${formatNaira(c.amountKobo)}` : '';
   const idShort = c.sessionId ? ` – session ID ${c.sessionId}` : '';
@@ -123,10 +127,12 @@ export function buildComplaint(c: CaseInput, rule: RuleRef): Email {
           `I am writing to complain about an incoming transfer${amount} to my account on ${date}. The sender's receipt shows it was sent, but it has not been credited to my account.`,
         ];
 
+  const due = c.sentAt + (c.side === 'sender' ? REVERSAL_WINDOW : CREDIT_WINDOW);
+  const timing = now >= due ? 'That time has passed.' : `That time ends ${formatExact(due)}.`;
   const rulePara =
     c.side === 'sender'
-      ? `The ${ruleCite(rule)} requires a failed NIP transfer to be reversed to the customer within 24 hours. That time has passed.`
-      : `The ${ruleCite(rule)} requires an inward NIP transfer to be applied to the beneficiary's account within 4 minutes.`;
+      ? `The ${ruleCite(rule)} requires a failed NIP transfer to be reversed to the customer within 24 hours. ${timing}`
+      : `The ${ruleCite(rule)} requires an inward NIP transfer to be applied to the beneficiary's account within 4 minutes. ${timing}`;
 
   const asks =
     c.side === 'sender'
