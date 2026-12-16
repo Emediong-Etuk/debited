@@ -2,10 +2,10 @@
 // Used for end-to-end tests and to check the CSP locally before deploying.
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
-import { join, extname, normalize } from 'node:path';
+import { join, extname, normalize, resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
-const root = join(process.cwd(), process.argv[2] ?? 'dist');
+const root = resolve(process.argv[2] ?? 'dist');
 const port = Number(process.env.PORT ?? 4173);
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css',
