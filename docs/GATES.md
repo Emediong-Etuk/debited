@@ -116,6 +116,15 @@ Decision until unblocked: `contacts.json` ships empty. Every bank gets "use your
 the complaint text to copy. No address is taken from memory, a blog or a directory, and CI refuses any entry
 without a same-domain source URL and a check date within 30 days.
 
+**Evidence, 17 Dec 2026 (owner):** most of the apps checked offer a complaint *form*, not an email address.
+Following the evidence, G3 now counts verified complaint **channels**: a published email, a form on the
+institution's own domain, or a statement on that domain that complaints go through the app. The same rules
+apply to all three: the source page must be on the institution's own domain, a form URL must be https on that
+domain too, and the check must be within 30 days. A form hosted on someone else's domain (a forms or
+help-desk service) is refused by CI for now, because a look-alike is too easy to make; such a case is
+recorded here and decided by hand. In the app, a form gets a "Copy, then open the form" button; an in-app
+channel gets a plain note; email works as before.
+
 ---
 
 ## Network note

@@ -48,4 +48,32 @@ describe('contacts gate (scripts/check-data.mjs)', () => {
   it('no allowlist for the institution fails', () => {
     expect(run({ allowlist: {}, contacts: good.contacts }).code).toBe(1);
   });
+  const form = { code: '000013', name: 'Example', formUrl: 'https://www.examplebank.ng/complaints', label: 'Complaints', sourceUrl: 'https://www.examplebank.ng/contact', checked: '2026-12-10' };
+  it('a form on the institution\'s own domain, with no email, passes', () => expect(run({ ...good, contacts: [form] }).code).toBe(0));
+  it('a form on someone else\'s domain fails', () => {
+    const r = run({ ...good, contacts: [{ ...form, formUrl: 'https://forms.example-host.com/examplebank' }] });
+    expect(r.code).toBe(1);
+    expect(r.out).toMatch(/FAIL .*form URL on the institution's own domain/);
+  });
+  it('a form on a look-alike domain fails', () => {
+    expect(run({ ...good, contacts: [{ ...form, formUrl: 'https://examplebank.ng.complaints-help.com/' }] }).code).toBe(1);
+  });
+  it('an http (not https) form fails', () => {
+    expect(run({ ...good, contacts: [{ ...form, formUrl: 'http://www.examplebank.ng/complaints' }] }).out).toMatch(/FAIL .*form URL is https/);
+  });
+  it('in-app only, with a source on the institution\'s domain, passes', () => {
+    const { formUrl: _f, ...rest } = form;
+    expect(run({ ...good, contacts: [{ ...rest, inApp: true }] }).code).toBe(0);
+  });
+  it('no email, no form and no inApp fails', () => {
+    const { formUrl: _f, ...rest } = form;
+    expect(run({ ...good, contacts: [rest] }).out).toMatch(/FAIL .*has an email, a form URL or inApp/);
+  });
+  it('inApp other than true fails', () => {
+    const { formUrl: _f, ...rest } = form;
+    expect(run({ ...good, contacts: [{ ...rest, inApp: 'yes' }] }).code).toBe(1);
+  });
+  it('a bad email fails even when a good form is there', () => {
+    expect(run({ ...good, contacts: [{ ...form, email: 'complaints@examplebank-ng.com' }] }).out).toMatch(/FAIL .*email domain on allowlist/);
+  });
 });

@@ -106,8 +106,9 @@ export default function Proof() {
 
       <h2>5. Data</h2>
       <p>
-        {INSTITUTIONS.length} institution codes (checked {INSTITUTIONS_CHECKED}). {CONTACTS.length} verified complaint addresses. Until an
-        address is read on the bank's own website, the app sends people to their bank's in-app support instead of guessing.
+        {INSTITUTIONS.length} institution codes (checked {INSTITUTIONS_CHECKED}). {CONTACTS.length} verified complaint channels (an email, a
+        form or the app). Until a channel is read on the bank's own website, the app sends people to their bank's in-app support
+        instead of guessing.
       </p>
 
       <h2>6. Build</h2>

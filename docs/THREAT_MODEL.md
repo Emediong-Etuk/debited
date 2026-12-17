@@ -24,7 +24,7 @@
 
 | # | Threat | Mitigation | Where |
 |---|---|---|---|
-| A | Fake complaint address | Addresses only from the institution's own domain, allowlisted, re-checked within 30 days, source shown in the UI; CI refuses anything else; none guessed. Until verified: "use your bank's in-app support". | `scripts/check-data.mjs`, `src/data/contacts.json` |
+| A | Fake complaint address or form | Emails and forms only from the institution's own domain, allowlisted, re-checked within 30 days, source shown in the UI; CI refuses anything else; none guessed. Until verified: "use your bank's in-app support". | `scripts/check-data.mjs`, `src/data/contacts.json` |
 | A | PIN/OTP harvesting | We never ask for them; pasted ones are removed and the user is told. | `src/core/sensitive.ts` |
 | B | Fake receipt | We never say a transfer is real or successful. Case B shows "This does not prove money was sent. Do not release goods until your own bank app shows the credit." | `src/ui/WhiteSheet.tsx` |
 | C | Hostile files | Magic bytes, size and pixel caps, PDF scripting off, page cap, timeouts, text rendered as text. | `src/extract/*`, e2e "files" test |

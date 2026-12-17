@@ -2,10 +2,10 @@ import { motion, useReducedMotion } from 'motion/react';
 import type { CaseRecord } from '../state/caseModel';
 import { escalation } from '../core/deadlines';
 import { describeEscalation } from '../core/describe';
-import { buildCbnLetter } from '../core/complaint';
-import { contactFor } from '../data/contacts';
+import { buildCbnLetter, emailAsText } from '../core/complaint';
+import { channelOf, contactFor } from '../data/contacts';
 import { ruleById } from '../data/rules';
-import { SendActions, toCaseInput } from './PinkSheet';
+import { ChannelNote, SendActions, toCaseInput } from './PinkSheet';
 import { RuleLink } from './RuleLink';
 
 function Lock() {
@@ -59,7 +59,10 @@ export function YellowSheet({ c, now, receipt }: { c: CaseRecord; now: number; r
             {'\n'}
             {letter.body}
           </div>
-          {!cbn && (
+          {cbn && channelOf(cbn) !== 'none' && channelOf(cbn) !== 'email' && (
+            <ChannelNote contact={cbn} name="the CBN" text={emailAsText(letter)} sample={c.sample} />
+          )}
+          {(!cbn || channelOf(cbn) === 'none') && (
             <p className="warn">
               We have not yet checked the CBN's complaint address on cbn.gov.ng ourselves, so we leave it blank. Find it on the CBN's own website.
             </p>
