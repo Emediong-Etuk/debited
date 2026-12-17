@@ -4,8 +4,8 @@ Two videos, both 1080×1920 (vertical, for X), with burned-in captions and an `.
 
 | Video | Length | What it shows |
 |---|---|---|
-| **Demo** | about 1:37 | The whole flow on the real app: read a session ID, confirm it, see which deadline passed, get the complaint, the locked CBN letter, PIN removal, the proof page |
-| **Offline test** | about 0:29 | The app working with the network switched off: reload, then a receipt photo read on the device |
+| **Demo** | 1:39 | The whole flow on the real app: read a session ID, confirm it, see which deadline passed, get the complaint, the locked CBN letter, PIN removal, the proof page |
+| **Offline test** | 0:28 | The app working with the network switched off: reload, then a receipt photo read on the device |
 
 They are screen recordings of the real app, driven by a script, so anyone can make them again from
 this repository. Nothing on screen is staged: the recorder only adds the pink tap and highlight rings.

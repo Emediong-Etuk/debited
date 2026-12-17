@@ -114,12 +114,67 @@
   {
    "id": "d4",
    "chapter": "2 · Confirm the digits",
-   "text": "Check the digits against your receipt. If one is wrong, tap it and fix it. Then tap, These match."
+   "text": "Check the digits against your receipt. If one is wrong, tap it and fix it. Then tap, These match.",
+   "starts": [
+    0,
+    0.32,
+    0.48,
+    1.08,
+    1.36,
+    1.72,
+    2.4,
+    2.64,
+    2.88,
+    3.04,
+    3.72,
+    3.92,
+    4.24,
+    4.4,
+    4.72,
+    5.36,
+    5.68,
+    6.32,
+    6.64
+   ],
+   "duration": 7.44
   },
   {
    "id": "d5",
    "chapter": "3 · Which deadline passed",
-   "text": "Say which side you're on. This test ID is from 2023, so the twenty-four hours ran out long ago. Debited quotes the CBN rule word for word, with its source."
+   "text": "Say which side you're on. This test ID is from 2023, so the twenty-four hours ran out long ago. Debited quotes the CBN rule word for word, with its source.",
+   "starts": [
+    0,
+    0.32,
+    0.56,
+    0.84,
+    1.04,
+    1.84,
+    2.08,
+    2.4,
+    2.96,
+    3.12,
+    3.36,
+    4.8,
+    4.96,
+    5.16,
+    5.6,
+    6.0,
+    6.28,
+    6.56,
+    6.96,
+    7.68,
+    8.32,
+    8.56,
+    8.72,
+    9.44,
+    9.84,
+    10.16,
+    10.4,
+    11.04,
+    11.24,
+    11.6
+   ],
+   "duration": 12.16
   },
   {
    "id": "d6",
@@ -160,24 +215,104 @@
   {
    "id": "d7",
    "chapter": "5 · If the bank ignores you",
-   "text": "No tracking number in three days, or no fix in two weeks? The letter to the CBN unlocks."
+   "text": "No tracking number in three days, or no fix in two weeks? The letter to the CBN unlocks.",
+   "starts": [
+    0,
+    0.32,
+    0.72,
+    1.04,
+    1.28,
+    1.52,
+    2.32,
+    2.72,
+    3.04,
+    3.36,
+    3.52,
+    3.76,
+    4.64,
+    4.88,
+    5.12,
+    5.24,
+    5.36,
+    6.08
+   ],
+   "duration": 7.04
   },
   {
    "id": "d8",
    "chapter": "Your PIN stays yours",
-   "text": "It never asks for your PIN, OTP or BVN. Paste one by mistake, and it's removed."
+   "text": "It never asks for your PIN, OTP or BVN. Paste one by mistake, and it's removed.",
+   "starts": [
+    0,
+    0.32,
+    0.64,
+    1.04,
+    1.24,
+    1.52,
+    2.0,
+    2.8,
+    3.12,
+    4.24,
+    4.56,
+    4.72,
+    4.88,
+    5.64,
+    5.76,
+    5.92
+   ],
+   "duration": 6.8
   },
   {
    "id": "d9",
    "chapter": "Check it yourself",
-   "text": "It's free, open source, and works offline. Try it at debited dot pages dot dev."
+   "text": "It's free, open source, and works offline. Try it at debited dot pages dot dev.",
+   "starts": [
+    0,
+    0.32,
+    0.96,
+    1.28,
+    1.84,
+    2.08,
+    2.4,
+    3.44,
+    3.8,
+    4.08,
+    4.32,
+    4.88,
+    5.04,
+    5.6,
+    5.84
+   ],
+   "duration": 6.4
   }
  ],
  "offline": [
   {
    "id": "o1",
    "chapter": "Offline test",
-   "text": "This is Debited with the network switched off. It was opened once before, so it's saved on this device."
+   "text": "This is Debited with the network switched off. It was opened once before, so it's saved on this device.",
+   "starts": [
+    0,
+    0.32,
+    0.48,
+    1.12,
+    1.32,
+    1.44,
+    1.92,
+    2.32,
+    3.04,
+    3.2,
+    3.36,
+    3.76,
+    4.0,
+    4.76,
+    4.96,
+    5.36,
+    5.56,
+    5.68,
+    5.84
+   ],
+   "duration": 6.64
   },
   {
    "id": "o2",
@@ -196,7 +331,36 @@
   {
    "id": "o3",
    "chapter": "Offline test",
-   "text": "Now drop in a receipt photo. This one is a synthetic sample. It's read with no connection at all, so your receipt can't be going anywhere."
+   "text": "Now drop in a receipt photo. This one is a synthetic sample. It's read with no connection at all, so your receipt can't be going anywhere.",
+   "starts": [
+    0,
+    0.32,
+    0.6,
+    0.72,
+    0.8,
+    1.28,
+    2.16,
+    2.4,
+    2.68,
+    2.8,
+    2.88,
+    3.52,
+    4.4,
+    4.68,
+    4.88,
+    5.12,
+    5.36,
+    5.84,
+    6.0,
+    6.4,
+    6.64,
+    6.96,
+    7.28,
+    7.56,
+    7.68,
+    8.08
+   ],
+   "duration": 8.88
   }
  ]
 }
