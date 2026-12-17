@@ -6,11 +6,11 @@ the passes. **Bold** marks what is missing or failed.
 Environment, unless stated: Linux container, 4 vCPU, Node 22, Chromium from Playwright 1.63.0, local build
 served by `scripts/serve.mjs` with the production headers from `public/_headers`. **No real phone yet.**
 
-## Summary (16 Dec 2026)
+## Summary (17 Dec 2026)
 
 | Area | Result | Target | Status |
 |---|---|---|---|
-| Unit and property tests | 346 passed, 0 failed (6 files) | all pass, in 4 time zones | ✅ (CI matrix: Africa/Lagos, UTC, America/Los_Angeles, Pacific/Kiritimati) |
+| Unit and property tests | 365 passed, 0 failed (8 files) | all pass, in 4 time zones | ✅ (CI matrix: Africa/Lagos, UTC, America/Los_Angeles, Pacific/Kiritimati) |
 | Property runs | 10,000 per property on the parser, deadlines and redaction | 10,000 | ✅ |
 | Deadline boundaries | −1 s / exact / +1 s on each deadline | all | ✅ |
 | Mutation score, `src/core` (Stryker) | **95.52%** | ≥ 85% | ✅ (75.50% on the first run, see below) |
@@ -18,8 +18,8 @@ served by `scripts/serve.mjs` with the production headers from `public/_headers`
 | Real receipts (owner-checked) | 8 from 4 apps; 3 carry a session ID, all 3 decoded to the right bank and time | ≥ 8 from ≥ 5 apps, ≥ 80 % with an ID | ❌ **G1 fails as written**; see GATES.md |
 | Zero requests to other origins | 0 in every e2e test and in the 220-receipt benchmark | 0 | ✅ |
 | Offline (service worker + OCR) | passes in Chromium | passes | ✅ Chromium only |
-| e2e at 360 px, Chromium | 15 / 15 | all | ✅ |
-| e2e at 360 px, WebKit and Firefox | CI: all pass after 2 real bugs were fixed (42 passed, 3 skipped by design, all three browsers) | all | ✅ |
+| e2e at 360 px, Chromium | 18 / 18 | all | ✅ |
+| e2e at 360 px, WebKit and Firefox | CI: all pass after 2 real bugs were fixed (49 passed, 5 skipped by design, all three browsers, [run 50032388017](https://github.com/Emediong-Etuk/debited/actions/runs/50032388017)) | all | ✅ |
 | Accessibility (axe) | no serious or critical issues on each stage (Chromium) | 0 | ✅ |
 | JS before OCR (compressed) | **123.0 KB** (gzip) on first load | < 200 KB | ✅ |
 | LCP | **1.13 s** (slow 4G and 4× CPU emulation, cold cache, median of 3) | < 2.5 s | ✅ emulated, **not a phone** |
@@ -40,7 +40,9 @@ Lagos time and must not depend on the device.
 | `deadlines.test.ts` | 66 | −1 s / exact / +1 s on 24 h, 4 min, 24 h pending, 3 d and 14 d. Clock before the transfer. 2 properties × 10,000 runs |
 | `complaint.test.ts` | 61 | Complaint and CBN letter fields, header injection (CR/LF in every field), masking, mailto length, `.ics` folding, redaction property × 10,000 (a session ID is never redacted, with or without its label) |
 | `extractText.test.ts` | 35 | Finding the ID in receipt text: spaced, wrapped across lines, label on the next line, decoys, OCR-shaped noise |
-| `checkData.test.ts` | 8 | The data gate (contacts must cite their own bank's domain, checked within 120 days) |
+| `checkData.test.ts` | 17 | The data gate (a channel must be an email on the bank's own domain or a form on its own site, with a source page on that domain, checked within 30 days; a primary rule must quote its text) |
+| `contacts.test.ts` | 7 | Choosing and showing a channel: email, form, in-app or none, each with its source and check date |
+| `rules.test.ts` | 3 | The regulation quotes are pinned word for word, appear in both complaints, and nothing says the ₦10,000 is owed to the user |
 | `edges.test.ts` | 125 | Edges found by mutation testing (section 3), plus golden copies of the complaint, CBN letter and calendar file |
 
 Property-test counts can be lowered with `FC_RUNS` (mutation testing uses 300 per mutant). CI always runs
@@ -181,14 +183,14 @@ status bars, and very low-end phones.
 
 Tests: Case A from pasted text; Case B with the warning and own-bank pick; the sample can never send;
 `?tour=1`; unknown code; edit a digit in place; not-a-NIP-ID and too-short input cannot be confirmed; manual
-path; inside 24 hours (wait advice, no "has passed"); escalation locked then unlocked after 3 days; hostile
+path; same bank or app (no complaint); verified channels (email and form, each with its source); inside 24 hours (wait advice, no "has passed"); escalation locked then unlocked after 3 days; hostile
 text; hostile files; axe on each stage; keyboard only; offline OCR (Chromium).
 
 | Browser | Result | Where |
 |---|---|---|
-| Chromium | **15 / 15 passed** | local and CI, 16 Dec |
-| WebKit | First CI run: **all failed**; the page never rendered (see below). After the fix: **13 passed**, keyboard test and offline test skipped by design | CI [run 49855593692](https://github.com/Emediong-Etuk/debited/actions/runs/49855593692) |
-| Firefox | First CI run: **7 failed, 5 passed**; the paste box never opened (see below). After the fix: **14 passed**, offline test skipped (Chromium only) | same run |
+| Chromium | **18 / 18 passed** | local and CI, 17 Dec |
+| WebKit | First CI run: **all failed**; the page never rendered (see below). After the fix: **13 passed**, keyboard test and offline test skipped by design. On 17 Dec: **15 passed**, 3 skipped by design (keyboard and the 2 offline tests) | CI [run 49855593692](https://github.com/Emediong-Etuk/debited/actions/runs/49855593692); 17 Dec: [run 50032388017](https://github.com/Emediong-Etuk/debited/actions/runs/50032388017) |
+| Firefox | First CI run: **7 failed, 5 passed**; the paste box never opened (see below). After the fix: **14 passed**, offline test skipped (Chromium only). On 17 Dec: **16 passed**, the 2 offline tests skipped (Chromium only) | same runs |
 
 WebKit and Firefox cannot be installed in the build container (download hosts blocked), so CI is where
 they run.

@@ -43,7 +43,7 @@ headers (Cloudflare Pages or equivalent).
 **Cut order if behind:** Web Share Target, dark mode, PDF input, Firefox.
 **Never cut:** digit confirmation, verified contacts, zero-request test, offline, real receipts.
 
-## Needs from the owner (only he can give these)
+## Needs from the owner (only they can give these)
 - At least 8 real receipts from at least 5 apps (G1), own or shared with permission.
 - Network access for the build sandbox to cbn.gov.ng and bank websites (G2, G3).
 - Hosting login (Cloudflare Pages), test users, voice for videos, X post, Zura and Discord accounts.
