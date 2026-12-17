@@ -25,7 +25,7 @@ Every transfer between two different banks or apps has a 30-digit session ID:
 • 230626180003: the exact second, 26 June 2023, 18:00:03
 • the rest: a serial number
 
-(That's a public test ID from Monnify's docs.)
+(That's a sample test ID, not anyone's real transfer.)
 
 **What Debited does**
 
@@ -64,7 +64,7 @@ github.com/Emediong-Etuk/debited
 | 365 automated tests | `npm run check`; CI matrix in `.github/workflows/ci.yml` |
 | 95% exact on 220 sample receipts | [`evidence/ocr/synthetic-run2.json`](../../evidence/ocr/synthetic-run2.json) (209 of 220) |
 | 10 of the owner's receipts from 5 apps; 5 with a session ID; all 5 times right, 4 banks right, 1 code unknown | [docs/GATES.md](../GATES.md), G1 |
-| The example session ID | From the project brief, which credited Monnify's docs. **Correction, 17 Dec 2026:** the owner searched Monnify's webhook docs and did not find it, so "from Monnify's docs" in the posted text is not confirmed. It still decodes as shown (see [/proof](https://debited.pages.dev/proof)). |
+| The example session ID | From the project brief, which credited Monnify's docs. **Correction, 17 Dec 2026:** the owner searched Monnify's webhook docs and did not find it, then edited the X post to drop the Monnify credit. It still decodes as shown (see [/proof](https://debited.pages.dev/proof)). |
 
 ## Before you post
 

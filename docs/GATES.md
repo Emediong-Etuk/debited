@@ -203,8 +203,8 @@ from Monnify's docs: it is a sample from the brief, credited to Monnify, and not
 longer listed as a source for code 090405 in `institutions.json`. The other Monnify sample, the Monnify
 transaction reference and the 9jaPay sample have not been re-checked.
 
-The demo video (posted on X) and the X post say "a public test ID from Monnify's documentation". Both were
-published before this check and cannot be edited.
+The owner edited the X post on 17 Dec 2026 to drop the Monnify credit. The demo video's voiceover still says
+"a public test ID from Monnify's documentation"; it was published before this check and cannot be edited.
 
 ## Network note
 
