@@ -1,5 +1,41 @@
 {
   "$comment": "Complaint addresses. HIGHEST-RISK FILE: a wrong address hands a victim to a thief. Every entry needs: at least one channel (an 'email' whose domain is on the institution's allowlist, an https 'formUrl' on that same domain, or 'inApp': true), a sourceUrl on that same institution's own domain, and a 'checked' date within 30 days. CI (scripts/check-data.mjs) refuses anything else. Changes go in their own commit. Empty until G3 can be run: see docs/GATES.md.",
-  "allowlist": {},
-  "contacts": []
+  "allowlist": {
+    "000003": [
+      "fcmb.com"
+    ],
+    "000004": [
+      "ubagroup.com"
+    ],
+    "090267": [
+      "kuda.com"
+    ]
+  },
+  "contacts": [
+    {
+      "code": "000003",
+      "name": "FCMB",
+      "email": "customerservice@fcmb.com",
+      "label": "Customer service",
+      "sourceUrl": "https://fcmb.com/customer-service.php",
+      "checked": "2026-12-17"
+    },
+    {
+      "code": "000004",
+      "name": "UBA",
+      "email": "cfc@ubagroup.com",
+      "formUrl": "https://ubagroup.com/help/contact-us/",
+      "label": "Customer Fulfilment Centre",
+      "sourceUrl": "https://ubagroup.com/help/contact-us/",
+      "checked": "2026-12-17"
+    },
+    {
+      "code": "090267",
+      "name": "Kuda",
+      "email": "help@kuda.com",
+      "label": "Help",
+      "sourceUrl": "https://kuda.com/contact/",
+      "checked": "2026-12-17"
+    }
+  ]
 }

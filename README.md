@@ -150,10 +150,11 @@ The ₦10,000 is a sanction on the bank. It is not compensation to you, and Debi
   no session ID ([G1](docs/GATES.md)).
 - The rule's wording leaves open whether 24 hours runs from the failure or from the complaint. We show the time
   since the transfer and quote the rule.
-- Complaint channels: **none verified yet**. Many apps take complaints through a web form rather than email, so
+- Complaint channels: **3 verified** (FCMB, UBA and Kuda by email; UBA also by form), each read on the
+  institution's own site on 17 Dec 2026 ([screenshots](evidence/contacts/)) and re-checked every 30 days. Many apps take complaints through a web form rather than email, so
   a channel can be an email, a form on the bank's own website, or the bank's app. We will not guess one, because
-  fake bank help desks are a common scam. Until a channel is read on the bank's own website, the app sends you to
-  your bank's in-app support, with the text ready to paste.
+  fake bank help desks are a common scam. For every other bank, the app sends you to your bank's in-app support,
+  with the text ready to paste.
 - Only 8 institution codes are on the list so far. Unknown codes still show the time, and you pick your bank.
 - We do not send complaints, and we cannot force a bank to act.
 

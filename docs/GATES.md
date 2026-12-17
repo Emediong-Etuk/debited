@@ -106,9 +106,10 @@ submission or stated as a limitation.
 
 ## G3. Are bank contacts verifiable?
 
-**Status: BLOCKED on network access (16 Dec 2026).**
+**Status: OPEN, 3 of 12 (17 Dec 2026).** The owner read 12 institutions' contact pages on their own sites; 3
+are in `contacts.json`. The rest are listed below with the reason. The bar is 12.
 
-Attempted for 19 institutions (GTBank, Access, First Bank, UBA, Zenith, FCMB, Kuda, OPay, PalmPay,
+16 Dec: attempted for 19 institutions (GTBank, Access, First Bank, UBA, Zenith, FCMB, Kuda, OPay, PalmPay,
 Moniepoint, Wema, Sterling, Fidelity, Union, Stanbic IBTC, Ecobank, Polaris, Keystone, Providus). Every
 institution's own domain was rejected by the sandbox network policy. **Zero addresses verified.**
 
@@ -124,6 +125,38 @@ domain too, and the check must be within 30 days. A form hosted on someone else'
 help-desk service) is refused by CI for now, because a look-alike is too easy to make; such a case is
 recorded here and decided by hand. In the app, a form gets a "Copy, then open the form" button; an in-app
 channel gets a plain note; email works as before.
+
+### Owner's check, 17 Dec 2026
+
+The owner opened each page in their own browser and took a screenshot of it: `evidence/contacts/`, one PNG per
+institution. Before committing, the browser's tab strip, bookmarks bar and extension icons were covered with solid
+grey, because they show the owner's own browsing and have nothing to do with the bank; the address bar and the
+page are untouched. The table gives what the owner reported, corrected where the screenshot shows otherwise. "Domain corroborated" means an independent source (app-store listing, Wikipedia or the institution's
+own FAQ, seen as search results on 17 Dec) names the same domain, and for emails the same address. That is a
+cross-check, not the source: the source is the institution's own page.
+
+| # | Institution | Code | Channel | Source page (owner) | Domain corroborated | In `contacts.json` |
+|---|---|---|---|---|---|---|
+| 1 | First Bank | none on our list | form | firstbankgroup.com/ng/contact/ | **No.** Independent sources name firstbanknigeria.com; a search for firstbankgroup.com found nothing | No: domain unconfirmed, and no NIP code with a source |
+| 2 | OPay | 100004 | form | opayweb.com/report | Yes (App Store) | **No, for now.** The form is headed "Enter Your Complaint", but asks for a category "such as fraud or money laundering": it reads as a misconduct report, and the screenshot does not show whether a failed transfer is one of the categories. |
+| 3 | PalmPay | 100033 | phone only, for customers | palmpay.com/company/contact/ | Yes (Wikipedia, App Store) | **No.** The screenshot shows the page's form is "Contact Sales", the email is for "Business Inquiry" (on palmpay-inc.com), and customer service is a phone line, +234 201 888 6888. Phones are not a channel Debited stores. |
+| 4 | Moniepoint | 090405 | AI chat on the website (it offers a "Transfer Issue" option) | moniepoint.com/ng/contact | n/a | No: a chat is not an email, a form, or a statement that complaints go through the app. The app falls back to in-app support. |
+| 5 | Kuda | 090267 | email help@kuda.com | kuda.com/contact/ | Yes (Kuda's own FAQ) | Yes, email |
+| 6 | Flutterwave | n/a | sales email | flutterwave.com/ng/contact-sales | n/a | No: a sales contact, and not a bank where a customer's transfer is held. Complaints go to the customer's own bank. |
+| 7 | FCMB | 000003 | email customerservice@fcmb.com | fcmb.com/customer-service.php | Yes (App Store) | Yes, email |
+| 8 | Paystack | n/a | sales form | paystack.com/contact/sales | n/a | No: same reason as Flutterwave |
+| 9 | UBA | 000004 | email cfc@ubagroup.com, and a form | ubagroup.com/help/contact-us/ | Yes (UBA's Nigerian help page) | Yes, email, with the form as a second button. The page says: "If you have an inquiry, request, complaint, or suggestion, please contact us." |
+| 10 | Interswitch | n/a | support email | interswitchgroup.com/support | n/a | No: a payment switch, not the customer's bank |
+| 11 | Zenith Bank | none on our list | email zenithdirect@zenithbank.com | zenithbank.com/customer-service | not checked | No: no NIP code with a source yet |
+| 12 | Wema Bank | none on our list | email PURPLECONNECT@WEMABANK.COM, and a form | wemabank.com/contact-us | not checked | No: no NIP code with a source yet |
+
+URLs are stored as the owner gave them, with `https://` added; the owner's address bar did not show the scheme.
+Where a page has a customer form, the form URL is that page. Search did not confirm the 6-digit NIP codes
+for First Bank, Zenith or Wema (only their 3-digit CBN codes), so they are not added: a contact is reachable
+only through an institution code. A session ID from a real transfer sent from one of those banks would give the
+code from its first six digits.
+
+Re-check by 16 Jan 2027: CI fails on any contact checked more than 30 days earlier.
 
 ---
 
