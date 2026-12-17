@@ -196,8 +196,8 @@ bank app.
 
 ## Credits
 
-- **Libraries:** React, Motion, tesseract.js and tesseract.js-core (Apache-2.0) with the `eng` LSTM model,
-  pdf.js (Apache-2.0), Vite, Vitest, fast-check, Playwright, axe-core. Fonts: Schibsted Grotesk and IBM Plex
+- **Libraries:** React, Motion, driver.js, tesseract.js and tesseract.js-core (Apache-2.0) with the `eng` LSTM model,
+  pdf.js (Apache-2.0), Vite, Vitest, fast-check, Playwright, axe-core, Stryker. Fonts: Schibsted Grotesk and IBM Plex
   Mono (SIL OFL), via Fontsource.
 - **Public data:** session-ID samples from Monnify's and 9jaPay's public API documentation; the CBN's
   instant-transfer regulation (the PDF in `evidence/cbn-regulation/`) and consumer complaint guide; news reports of the 2018 circular (ThisDay, Premium
@@ -206,4 +206,4 @@ bank app.
 - **AI tools:** this project was built with Claude (Anthropic) through Claude Code, which wrote most of the code,
   tests and documents under the entrant's direction. The demo videos' voiceover is an AI voice from ElevenLabs
   ("Chinedu – Clear Nigerian Explainer"), reading the script in [docs/video/demo.md](docs/video/demo.md). The entrant set the product, reviewed the work, and
-  supplies the real-world testing, receipts and voice.
+  supplies the real-world testing and receipts.
