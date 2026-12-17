@@ -4,7 +4,8 @@ import type { Rule } from '../data/rules';
 export function RuleLink({ rule }: { rule: Rule }) {
   return (
     <span className="source">
-      Rule: {rule.issuer}, <em>{rule.instrument}</em>, {rule.section}.{' '}
+      Rule: {rule.issuer}, <em>{rule.instrument}</em>, {rule.section}
+      {rule.quote ? <>: <q>{rule.quote.replace(/[.;]$/, '')}</q>.</> : '.'}{' '}
       <a href={rule.source} target="_blank" rel="noreferrer noopener">
         Source
       </a>

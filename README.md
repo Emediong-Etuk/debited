@@ -132,10 +132,10 @@ Debited never asks for a PIN, OTP, BVN, NIN, password or card number, and remove
 
 | Rule | Source | Status |
 |---|---|---|
-| Failed NIP not reversed within 24 h: ₦10,000 per item on the bank (s.11 item 1) | CBN, *Regulation on Instant (Inter-bank) Electronic Funds Transfer Services in Nigeria*, effective 2 Oct 2018 | Secondary copy only so far: the CBN original could not be fetched from the build environment ([docs/GATES.md](docs/GATES.md), G2) |
+| Failed NIP not reversed within 24 h: ₦10,000 per item on the bank (s.11 item 1) | CBN, *Regulation on Instant (Inter-bank) Electronic Funds Transfer Services in Nigeria*, circular BPS/DIR/GEN/CIR/05/011, effective 2 Oct 2018 | **Quoted from the CBN original** ([copy and hash](evidence/cbn-regulation/)). Later amendments: not yet checked ([G2](docs/GATES.md)) |
 | Inward NIP not applied within 4 minutes: ₦10,000 per item (s.11 item 2) | same | same |
 | Pending credit not beyond 24 hours (s.5.3(4)) | same | same |
-| Complain to the bank first; escalate to the CBN after 3 days without acknowledgement or 2 weeks unresolved | CBN Consumer Protection Department, *How to Lodge a Complaint* | same |
+| Complain to the bank first; escalate to the CBN after 3 days without acknowledgement or 2 weeks unresolved | CBN Consumer Protection Department, *How to Lodge a Complaint* | Secondary copy only so far ([G2](docs/GATES.md)) |
 
 The ₦10,000 is a sanction on the bank. It is not compensation to you, and Debited never says it is.
 
@@ -170,7 +170,7 @@ bank app.
   pdf.js (Apache-2.0), Vite, Vitest, fast-check, Playwright, axe-core. Fonts: Schibsted Grotesk and IBM Plex
   Mono (SIL OFL), via Fontsource.
 - **Public data:** session-ID samples from Monnify's and 9jaPay's public API documentation; the CBN's
-  instant-transfer regulation and consumer complaint guide; news reports of the 2018 circular (ThisDay, Premium
+  instant-transfer regulation (the PDF in `evidence/cbn-regulation/`) and consumer complaint guide; news reports of the 2018 circular (ThisDay, Premium
   Times, Proshare) as secondary sources.
 - **AI tools:** this project was built with Claude (Anthropic) through Claude Code, which wrote most of the code,
   tests and documents under the entrant's direction. The entrant set the product, reviewed the work, and

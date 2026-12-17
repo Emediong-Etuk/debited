@@ -4,9 +4,10 @@ import { cpSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-function run(contacts: unknown, today = '2026-12-16'): { code: number; out: string } {
+function run(contacts: unknown, today = '2026-12-16', rules?: unknown): { code: number; out: string } {
   const dir = mkdtempSync(join(tmpdir(), 'debited-data-'));
-  cpSync('src/data/rules.json', join(dir, 'rules.json'));
+  if (rules) writeFileSync(join(dir, 'rules.json'), JSON.stringify(rules));
+  else cpSync('src/data/rules.json', join(dir, 'rules.json'));
   cpSync('src/data/institutions.json', join(dir, 'institutions.json'));
   writeFileSync(join(dir, 'contacts.json'), JSON.stringify(contacts));
   try {
@@ -81,5 +82,11 @@ describe('contacts gate (scripts/check-data.mjs)', () => {
   });
   it('a bad email fails even when a good form is there', () => {
     expect(run({ ...good, contacts: [{ ...form, email: 'complaints@examplebank-ng.com' }] }).out).toMatch(/FAIL .*email domain on allowlist/);
+  });
+
+  it('a rule marked primary without its own words fails', () => {
+    const rules = JSON.parse(execFileSync('cat', ['src/data/rules.json']).toString()) as { rules: { quote?: string }[] };
+    delete rules.rules[0]!.quote;
+    expect(run({ allowlist: {}, contacts: [] }, '2026-12-17', rules).out).toMatch(/FAIL .*a primary rule quotes its text/);
   });
 });

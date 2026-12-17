@@ -82,25 +82,42 @@ session ID" message and the manual path.
 
 ## G2. Is the rule still in force?
 
-**Status: BLOCKED on network access (16 Dec 2026).**
+**Status: PASS for the text (17 Dec 2026). Amendment check still open.**
 
-The build sandbox's network policy rejects `www.cbn.gov.ng` (proxy HTTP 403, `connect_rejected`), so the
-primary text, *Regulation on Instant (Inter-bank) Electronic Funds Transfer Services in Nigeria*
-(cbn.gov.ng/Out/2018/BPSD/Regulation on Instant Payment.pdf), could not be read word for word.
+**17 Dec 2026: read in the CBN original.** The owner supplied the PDF, having been asked to download it from that
+address on cbn.gov.ng (the build environment cannot reach it); it is in `evidence/cbn-regulation/` with its SHA-256. It is the circular BPS/DIR/GEN/CIR/05/011 of
+13 September 2018 (effective 2 October 2018) with the regulation attached (dated July 2018, watermarked
+APPROVED). Section 11 items 1 and 2 and section 5.3 item 4 are now quoted word for word in `rules.json`, marked
+`primary`, and shown in the app and in the complaint. CI refuses a `primary` rule without its quote, and a unit
+test pins the two s.11 quotes to the PDF's words.
 
-What we have so far is **secondary only** and is not yet used as a quotation in the product:
+What the original says, against what we had from secondary copies:
 
-- Search snippets of news reports (ThisDay 18 Sep 2018, Premium Times, Guardian, Sahara Reporters) and a
-  law-firm note (Mondaq) give the circular as effective 2 Oct 2018, and paraphrase: failed NIP not reversed
-  within 24 hours of a sender or beneficiary complaint, ₦10,000 per item; inward NIP not applied beyond
-  4 minutes, ₦10,000 per item.
-- One search snippet describes the regulation's definition of "instant" as delivery within 1 minute.
-- Search for a later amendment or replacement (2024–2026) found none. **Absence in search is not proof**;
-  this must be re-checked on cbn.gov.ng's circulars page.
+- **s.11 items 1 and 2: as paraphrased.** Both are listed as "Abuse", monitored "Based on complaints of sender
+  and/ or beneficiary", sanction "N10,000.00 per item". The ₦10,000 is a sanction; nothing in the text pays it to
+  the customer, which matches the product rule never to say the user is owed it.
+- **The 24-hour start point is still not stated.** Item 1 says "not reversed into customer's account within 24
+  hours" and does not say from when. The app keeps measuring from the transfer and keeps this as a limitation.
+- **Stricter duties exist elsewhere in the text, without a listed sanction.** s.5.3(2): the receiving entity shall
+  "apply Instant EFT proceeds to the customer's account within 60 seconds". s.5.2(8): the sending entity shall
+  "Refund into customer's account full proceeds of failed transactions returned by the Receiving Entity within
+  10minutes". s.10.1.2: "All Instant EFT disputes shall be resolved within 3-working days." The app keeps to the
+  two sanctioned limits (24 hours, 4 minutes), because they are what the brief names; these are recorded for the
+  write-up and a later version.
+- **s.5.2(12)** supports Case A: the sending entity shall "Receive customer complaints regarding EFT problems, and
+  pursue resolution to a logical conclusion".
+- **s.12.0, Amendments,** describes how amendments are proposed; it does not list any.
 
-Decision until unblocked: `rules.json` carries the rule text marked `verification: "secondary"` and the UI
-shows "quoted from a secondary copy; CBN original not yet checked". This flag must be cleared before
-submission or stated as a limitation.
+Still open:
+
+- **Amendments since 2018.** Search found none (16 Dec), but absence in search is not proof. Waiting on the owner
+  to check the CBN circulars for anything after 2018 that amends or replaces this regulation.
+- **The escalation rule** (complain to the bank first; CBN after 3 days without acknowledgement or 2 weeks
+  unresolved) comes from the CBN's consumer guide, not this regulation. It stays `secondary` until that page is
+  read.
+
+16 Dec 2026 (superseded): the build environment could not reach cbn.gov.ng, so the rules were carried as
+secondary paraphrases from news reports and a law-firm note.
 
 ---
 

@@ -14,6 +14,8 @@ export interface RuleRef {
   instrument: string;
   section: string;
   effective?: string;
+  /** The rule's own words, when they have been read in the CBN original. */
+  quote?: string;
 }
 
 export interface CaseInput {
@@ -129,8 +131,10 @@ export function buildComplaint(c: CaseInput, rule: RuleRef, now: number): Email 
 
   const due = c.sentAt + (c.side === 'sender' ? REVERSAL_WINDOW : CREDIT_WINDOW);
   const timing = now >= due ? 'That time has passed.' : `That time ends ${formatExact(due)}.`;
-  const rulePara =
-    c.side === 'sender'
+  // With the rule's own words, quote them; without, describe it.
+  const rulePara = rule.quote
+    ? `The CBN's ${ruleCite(rule)}, lists this as an abuse: "${rule.quote.replace(/\.$/, '')}". ${timing}`
+    : c.side === 'sender'
       ? `The ${ruleCite(rule)} requires a failed NIP transfer to be reversed to the customer within 24 hours. ${timing}`
       : `The ${ruleCite(rule)} requires an inward NIP transfer to be applied to the beneficiary's account within 4 minutes. ${timing}`;
 

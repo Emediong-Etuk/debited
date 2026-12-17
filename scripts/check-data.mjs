@@ -72,6 +72,7 @@ for (const r of rules) {
   check(!!r.section, `${tag}: section`);
   check(isDate(r.checked), `${tag}: check date`);
   check(['primary', 'secondary'].includes(r.verification), `${tag}: verification status`);
+  check(r.verification !== 'primary' || (typeof r.quote === 'string' && r.quote.trim().length > 0), `${tag}: a primary rule quotes its text`);
   check(!/exposure|draft/i.test(`${r.instrument} ${r.short}`), `${tag}: not a draft`);
 }
 

@@ -6,7 +6,11 @@ export interface Rule {
   instrument: string;
   issuer: string;
   section: string;
+  /** The circular that issued it. */
+  circular?: string;
   effective?: string;
+  /** The rule's own words, copied exactly. Required when verification is 'primary'. */
+  quote?: string;
   summary: string;
   penaltyNote?: string;
   source: string;
