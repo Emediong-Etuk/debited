@@ -15,9 +15,14 @@ Debited
 Reads the 30-digit ID on a Nigerian transfer receipt and writes the complaint when your bank misses its deadline.
 
 **3. What it does and how you built it**
-When a transfer says "Debited" but never arrives, the CBN gives the bank 24 hours to reverse it. Debited reads the receipt (photo, PDF or text) on your phone. You confirm the 30 digits, say whether you sent or are expecting the money, and it tells you which deadline has passed. Then it writes the complaint to the right bank with the CBN rule quoted. You send it yourself.
 
-How I built it: a static React and TypeScript site on Cloudflare Pages, with no server, sign-up or tracking. Reading happens on the device with tesseract.js and pdf.js, and it works offline. It never asks for a PIN or OTP, and it never guesses a bank's email. Tested with 365 unit tests, 49 browser tests across 3 engines, and 10 of my own real receipts. Built with Claude Code.
+**Problem:** A transfer says "Debited" but never arrives. The CBN gives banks 24 hours to reverse it, but few people know, and the 30-digit session ID that traces the money is unreadable.
+
+**Solution:** Debited reads the ID from your receipt, shows the sending bank and exact second, tells you which deadline has passed, and writes the complaint. Nothing leaves your phone.
+
+**Stack:** React, TypeScript and Vite, as a static site on Cloudflare Pages. On-device reading with tesseract.js and pdf.js. No server, no sign-up. Tested with Vitest and Playwright. Built with Claude Code.
+
+**What's next:** More verified bank contacts, wrong-account transfers, and receipt sharing straight from bank apps.
 
 **4. Live link**
 https://debited.pages.dev
