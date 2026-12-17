@@ -91,6 +91,10 @@ test('Case A: pasted receipt to a finished complaint', async ({ page }) => {
   await expect(preview).toContainText('Session ID: 090405 230626180003 067844645188');
   await expect(preview).toContainText('Amount: ₦5,000.00');
   await expect(preview).not.toContainText('10,000');
+  await expect(preview).toContainText('lists this as an abuse: "A failed NIP transaction not reversed into customer\'s account within 24 hours"');
+  // The status sheet's rule line quotes the original; only the CBN escalation rule (yellow copy) is still secondary.
+  await expect(page.locator('.source', { hasText: 's.11, item 1' }).first()).toContainText("A failed NIP transaction not reversed into customer's account within 24 hours");
+  await expect(page.locator('.source', { hasText: 's.11, item 1' }).first()).not.toContainText('secondary copy');
   await page.getByLabel('Your account number (optional)').fill('0123456789');
   await expect(preview).toContainText('******6789');
   await expect(preview).not.toContainText('0123456789');
