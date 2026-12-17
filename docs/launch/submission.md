@@ -6,6 +6,30 @@ version where it doesn't. Every number is backed by a file in this repo or a pub
 
 ---
 
+## Form answers (Zura's six fields)
+
+**1. Project name**
+Debited
+
+**2. One-line description**
+Debited reads the 30-digit session ID on a Nigerian bank transfer receipt, shows which bank sent it and the exact second, and writes the complaint when the CBN's 24-hour reversal deadline has passed.
+
+**3. What it does and how you built it**
+When a transfer says "Debited" but never arrives, the CBN gives the bank 24 hours to reverse it. Debited reads the receipt (photo, PDF or text) on your phone. You confirm the 30 digits, say whether you sent or are expecting the money, and it tells you which deadline has passed. Then it writes the complaint to the right bank with the CBN rule quoted. You send it yourself.
+
+How I built it: a static React and TypeScript site on Cloudflare Pages, with no server, sign-up or tracking. Reading happens on the device with tesseract.js and pdf.js, and it works offline. It never asks for a PIN or OTP, and it never guesses a bank's email. Tested with 365 unit tests, 49 browser tests across 3 engines, and 10 of my own real receipts. Built with Claude Code.
+
+**4. Live link**
+https://debited.pages.dev
+
+**5. Code repository**
+https://github.com/Emediong-Etuk/debited
+
+**6. X post**
+https://x.com/gregwrites_yy/status/2133548057878827480
+
+---
+
 ## Short version (about 600 characters)
 
 **Debited** reads the 30-digit session ID on a Nigerian bank transfer receipt and turns it into a complaint.
