@@ -23,8 +23,8 @@ No account, wallet or key needed. Each step takes under a minute on a phone or a
    **I sent it**. **See:** "Overdue by 2 hours.", the CBN rule quoted word for word with its section and
    source, and a pink complaint marked SAMPLE whose send buttons open nothing. (The sample uses the NIP test
    code `999999` with a time 26 hours ago, so it is always 2 hours overdue.)
-2. **Do:** on the [home page](https://debited.pages.dev), tap **Paste**, paste this public
-   test ID from Monnify's documentation, `090405230626180003067844645188`, and tap **Read it**. **See:** Moniepoint Microfinance Bank,
+2. **Do:** on the [home page](https://debited.pages.dev), tap **Paste**, paste this sample
+   test ID, `090405230626180003067844645188`, and tap **Read it**. **See:** Moniepoint Microfinance Bank,
    Mon 26 Jun 2023, 18:00:03 WAT. No complaint exists until you tap **These match**.
 3. **Do:** paste `PIN: 1234` on one line and the same ID on the next. **See:** "We removed a PIN from what you
    gave us", and the PIN is gone.
@@ -199,7 +199,9 @@ bank app.
 - **Libraries:** React, Motion, driver.js, tesseract.js and tesseract.js-core (Apache-2.0) with the `eng` LSTM model,
   pdf.js (Apache-2.0), Vite, Vitest, fast-check, Playwright, axe-core, Stryker. Fonts: Schibsted Grotesk and IBM Plex
   Mono (SIL OFL), via Fontsource.
-- **Public data:** session-ID samples from Monnify's and 9jaPay's public API documentation; the CBN's
+- **Public data:** session-ID samples from the project brief, credited there to Monnify's and 9jaPay's API
+  documentation (the first Monnify sample was not found in Monnify's webhook docs on 17 Dec 2026, see
+  [GATES.md](docs/GATES.md#test-vectors)); the CBN's
   instant-transfer regulation (the PDF in `evidence/cbn-regulation/`) and consumer complaint guide; news reports of the 2018 circular (ThisDay, Premium
   Times, Proshare) as secondary sources.
 - **License:** MIT, see [LICENSE](LICENSE).

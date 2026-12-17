@@ -126,7 +126,7 @@ card(880, 40, 'github.com/Emediong-Etuk/debited', '&H00FFD1C9');
 card(990, 52, '#zurahack   @zura_hack', '&H00C9B8F6', 1);
 const small =
   tl.which === 'demo'
-    ? 'A screen recording of the real app (commit {COMMIT}),\\Nusing Monnify\'s public test ID and a typed PIN.\\NAI voiceover (ElevenLabs). Independent tool. Not affiliated\\Nwith any bank, NIBSS or the CBN. Not legal advice.'
+    ? 'A screen recording of the real app (commit {COMMIT}),\\Nusing a sample test ID and a typed PIN.\\NAI voiceover (ElevenLabs). Independent tool. Not affiliated\\Nwith any bank, NIBSS or the CBN. Not legal advice.'
     : 'Network switched off in a test browser (Playwright).\\NThe receipt is synthetic and marked SAMPLE.\\NThe same check runs on every push: tests/e2e/offline.spec.ts\\NAI voiceover (ElevenLabs). Not legal advice.';
 const commit = (() => {
   try {

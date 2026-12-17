@@ -155,7 +155,8 @@ wrong-account transfers; and sharing a receipt straight from an Android bank app
 **Data**
 - CBN, *Regulation on Instant (Inter-bank) Electronic Funds Transfer Services in Nigeria* (circular
   BPS/DIR/GEN/CIR/05/011, 2018), and the CBN consumer complaint guide.
-- Public session-ID samples from Monnify's and 9jaPay's API documentation.
+- Session-ID samples from the project brief, credited there to Monnify's and 9jaPay's API documentation. The first
+  Monnify sample was not found in Monnify's webhook docs on 17 Dec 2026.
 - Bank complaint channels, read on each institution's own website (screenshots in `evidence/contacts/`).
 
 No bank, NIBSS or CBN logos are used. Debited is an independent tool, not affiliated with any bank, NIBSS or

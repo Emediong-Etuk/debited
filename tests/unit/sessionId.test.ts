@@ -20,7 +20,7 @@ const parse = (s: string, now = NOW, lookup: InstitutionLookup = lookupInstituti
 const utc = (y: number, mo: number, d: number, h: number, mi: number, s: number) => Date.UTC(y, mo - 1, d, h, mi, s);
 
 describe('public vectors (docs/GATES.md, section 4 of the brief)', () => {
-  it('Monnify webhook sample: Moniepoint, 26 Jun 2023 18:00:03 Lagos', () => {
+  it('brief sample 1 (credited to Monnify docs): Moniepoint, 26 Jun 2023 18:00:03 Lagos', () => {
     const r = parse('090405230626180003067844645188');
     expect(r.kind).toBe('ok');
     if (r.kind !== 'ok') return;
@@ -31,7 +31,7 @@ describe('public vectors (docs/GATES.md, section 4 of the brief)', () => {
     expect(r.sentAt).toBe(utc(2023, 6, 26, 17, 0, 3));
   });
 
-  it('Monnify sample 2: Moniepoint, 13 May 2024 21:18:16 (docs print 2023: same second, wrong year)', () => {
+  it('brief sample 2 (credited to Monnify docs): Moniepoint, 13 May 2024 21:18:16 (docs print 2023: same second, wrong year)', () => {
     const r = parse('090405240513211816637369129129');
     expect(r.kind).toBe('ok');
     if (r.kind !== 'ok') return;
@@ -45,7 +45,7 @@ describe('public vectors (docs/GATES.md, section 4 of the brief)', () => {
     expect(r.lagos).toEqual({ year: 2024, month: 2, day: 26, hour: 7, minute: 0, second: 16 });
   });
 
-  it('Monnify transaction reference is rejected as not a NIP ID', () => {
+  it('brief transaction reference (credited to Monnify docs) is rejected as not a NIP ID', () => {
     expect(parse('e6cV1smlpkwG38Cg6d5F9B2PRnIq5FqA').kind).toBe('not_numeric');
   });
 });

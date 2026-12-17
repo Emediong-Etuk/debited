@@ -36,7 +36,7 @@ Lagos time and must not depend on the device.
 
 | File | Tests | Covers |
 |---|---|---|
-| `sessionId.test.ts` | 51 | Public vectors (Monnify, 9jaPay docs), every result kind, separators and Unicode digits, 4 properties × 10,000 runs (round trip, never throws, any 30 digits give exactly one result) |
+| `sessionId.test.ts` | 51 | Sample vectors from the brief (credited to Monnify and 9jaPay docs), every result kind, separators and Unicode digits, 4 properties × 10,000 runs (round trip, never throws, any 30 digits give exactly one result) |
 | `deadlines.test.ts` | 66 | −1 s / exact / +1 s on 24 h, 4 min, 24 h pending, 3 d and 14 d. Clock before the transfer. 2 properties × 10,000 runs |
 | `complaint.test.ts` | 61 | Complaint and CBN letter fields, header injection (CR/LF in every field), masking, mailto length, `.ics` folding, redaction property × 10,000 (a session ID is never redacted, with or without its label) |
 | `extractText.test.ts` | 35 | Finding the ID in receipt text: spaced, wrapped across lines, label on the next line, decoys, OCR-shaped noise |

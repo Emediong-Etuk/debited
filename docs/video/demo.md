@@ -15,8 +15,9 @@ this repository. Nothing on screen is staged: the recorder only adds the pink ta
 From the build brief, and not negotiable:
 
 - No invented evidence. No fake users, receipts, tracking numbers, refunds or quotes.
-- On screen there is only: Monnify's **public** test ID (`090405 230626180003 067844645188`, from Monnify's
-  API documentation), the committed **synthetic** receipt (`tests/fixtures/receipt-sample.png`, watermarked
+- On screen there is only: a sample test ID (`090405 230626180003 067844645188`, from the project brief,
+  which credited Monnify's API documentation; the narration says so, but the owner did not find it there on
+  17 Dec 2026, see [GATES.md](../GATES.md#test-vectors)), the committed **synthetic** receipt (`tests/fixtures/receipt-sample.png`, watermarked
   SAMPLE), and a typed `PIN: 1234`.
 - Never say the app gets anyone money. Never say "you are owed ₦10,000".
 - The end card says it is a screen recording, names the commit and says the voice is AI (ElevenLabs).
