@@ -1,6 +1,7 @@
 // CI gate for src/data. Fails (exit 1) if:
-//  - any contact lacks a source URL, a check date within 30 days, or an email whose domain is on that
-//    institution's allowlist; or its source URL is not on the institution's own domain;
+//  - any contact lacks a source URL, a check date within 30 days, or a channel: an email whose domain is on
+//    that institution's allowlist, an https form URL on that institution's own domain, or "inApp": true;
+//    or its source URL is not on the institution's own domain;
 //  - any rule lacks a source URL, section, check date or verification status;
 //  - any institution code is malformed, duplicated, or has no source.
 //
@@ -37,20 +38,30 @@ const onDomain = (host, domain) => host === domain || host.endsWith('.' + domain
 const contacts = read('contacts.json');
 const allow = contacts.allowlist ?? {};
 for (const c of contacts.contacts ?? []) {
-  const tag = `contact ${c.code} ${c.email}`;
+  const tag = `contact ${c.code} ${c.email ?? c.formUrl ?? (c.inApp ? 'in-app' : '(no channel)')}`;
   const domains = allow[c.code];
+  const ours = (host) => !!host && !!domains && domains.some((d) => onDomain(host, d));
   check(Array.isArray(domains) && domains.length > 0, `${tag}: institution has an allowlist`);
-  const emailDomain = String(c.email ?? '').split('@')[1]?.toLowerCase() ?? '';
-  check(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/.test(c.email ?? ''), `${tag}: email is well-formed`);
-  check(!!domains && domains.some((d) => onDomain(emailDomain, d)), `${tag}: email domain on allowlist`);
+  check(c.email !== undefined || c.formUrl !== undefined || c.inApp === true, `${tag}: has an email, a form URL or inApp`);
+  check(c.inApp === undefined || c.inApp === true, `${tag}: inApp is true or absent`);
+  if (c.email !== undefined) {
+    const emailDomain = String(c.email).split('@')[1]?.toLowerCase() ?? '';
+    check(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/.test(c.email), `${tag}: email is well-formed`);
+    check(ours(emailDomain), `${tag}: email domain on allowlist`);
+  }
+  if (c.formUrl !== undefined) {
+    const formHost = hostOf(c.formUrl);
+    check(!!formHost, `${tag}: form URL is https`);
+    check(ours(formHost), `${tag}: form URL on the institution's own domain`);
+  }
   const host = hostOf(c.sourceUrl);
   check(!!host, `${tag}: source URL is https`);
-  check(!!host && !!domains && domains.some((d) => onDomain(host, d)), `${tag}: source URL on the institution's own domain`);
+  check(ours(host), `${tag}: source URL on the institution's own domain`);
   check(isDate(c.checked), `${tag}: has a check date`);
   check(isDate(c.checked) && ageDays(c.checked) >= 0 && ageDays(c.checked) <= MAX_AGE_DAYS, `${tag}: checked within ${MAX_AGE_DAYS} days`);
 }
 const codes = (contacts.contacts ?? []).map((c) => c.code);
-check(new Set(codes).size === codes.length, 'contacts: one address per institution');
+check(new Set(codes).size === codes.length, 'contacts: one entry per institution');
 check(Array.isArray(contacts.contacts), 'contacts: file parses');
 
 // ---- rules ----

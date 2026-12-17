@@ -5,7 +5,7 @@ import { buildComplaint, buildMailto, emailAsText, type CaseInput, type Email } 
 import { formatDuration, formatWhen, parseNaira, formatNaira } from '../core/format';
 import { CREDIT_WINDOW, REVERSAL_WINDOW } from '../core/deadlines';
 import { buildIcs, complaintReminders } from '../core/ics';
-import { contactFor } from '../data/contacts';
+import { channelOf, contactFor, type Contact } from '../data/contacts';
 import { ruleById } from '../data/rules';
 import { BankSelect } from './BankSelect';
 
@@ -27,6 +27,12 @@ export function toCaseInput(c: CaseRecord): CaseInput {
     complaintSentAt: c.events.complaintSentAt,
     sample: c.sample,
   };
+}
+
+export function toLine(channel: ReturnType<typeof channelOf>, bank: string): string {
+  if (channel === 'form') return `${bank}'s complaint form`;
+  if (channel === 'in-app') return `${bank}, in its app`;
+  return `${bank}, through its app or website`;
 }
 
 export function download(name: string, text: string, type: string) {
@@ -100,6 +106,69 @@ export function SendActions({ email, sample, receipt, label }: SendProps) {
       </div>
       {msg && (
         <p className="fine" role="status" style={{ marginTop: 8 }}>
+          {msg}
+        </p>
+      )}
+    </>
+  );
+}
+
+/**
+ * Where the complaint goes, with the page it was read on and when. Nothing here is guessed: with no verified
+ * channel, the user is sent to the institution's own app.
+ */
+export function ChannelNote({ contact, name, text, sample }: { contact: Contact | undefined; name: string; text: string; sample: boolean }) {
+  const [msg, setMsg] = useState<string>();
+  const channel = channelOf(contact);
+  if (!contact || channel === 'none')
+    return (
+      <p className="warn">
+        We have not yet checked a complaint email or form for {name} on its own website, so we will not guess one. Send this through the complaint or help option in your bank's app, or through a contact you found on the bank's own website.
+      </p>
+    );
+  const source = (
+    <>
+      <a href={contact.sourceUrl} target="_blank" rel="noreferrer noopener">
+        {name}'s own website
+      </a>
+      , checked {contact.checked}.
+    </>
+  );
+  return (
+    <>
+      {channel === 'email' && <p className="source">Address from {source}</p>}
+      {channel === 'form' && <p className="source">Complaint form from {source}</p>}
+      {channel === 'in-app' && (
+        <p className="warn">
+          {name} takes complaints in its app, according to {source} Copy this and paste it into the app's complaint or chat option.
+        </p>
+      )}
+      {contact.formUrl && (
+        <div className="row" style={{ marginBottom: 8 }}>
+          <a
+            className={channel === 'form' ? 'btn primary' : 'btn'}
+            href={contact.formUrl}
+            target="_blank"
+            rel="noreferrer noopener"
+            onClick={async (e) => {
+              if (sample) {
+                e.preventDefault();
+                return setMsg('This is a sample, so nothing opens. With your own case, this copies the complaint and opens the form.');
+              }
+              try {
+                await navigator.clipboard.writeText(text);
+                setMsg("Complaint copied. Paste it into the form's message box.");
+              } catch {
+                setMsg('Copy did not work here. Select the complaint above and copy it before you fill in the form.');
+              }
+            }}
+          >
+            Copy, then open {name}'s form
+          </a>
+        </div>
+      )}
+      {msg && (
+        <p className="fine" role="status">
           {msg}
         </p>
       )}
@@ -196,24 +265,12 @@ export function PinkSheet({ c, now, receipt, onChange, onSent, onUnsend }: Props
           </div>
 
           <div className="letter" aria-label="Complaint preview">
-            <span className="meta">To: {email.to ?? `${bank}, through its app or website`}</span>
+            <span className="meta">To: {email.to ?? toLine(channelOf(contact), bank)}</span>
             <span className="meta">Subject: {email.subject}</span>
             {'\n'}
             {email.body}
           </div>
-          {contact ? (
-            <p className="source">
-              Address from{' '}
-              <a href={contact.sourceUrl} target="_blank" rel="noreferrer noopener">
-                {bank}'s own website
-              </a>
-              , checked {contact.checked}.
-            </p>
-          ) : (
-            <p className="warn">
-              We have not yet checked an email address for {bank} on its own website, so we will not guess one. Send this through the complaint or help option in your bank's app, or to an address you found on the bank's own website.
-            </p>
-          )}
+          <ChannelNote contact={contact} name={bank} text={emailAsText(email)} sample={c.sample} />
           {windowOpen && (
             <p className="warn" role="note">
               {side === 'sender'
