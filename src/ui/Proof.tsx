@@ -37,7 +37,13 @@ export default function Proof() {
       <p>Everything here can be checked by you, now, on this page.</p>
 
       <h2 id="demo">Videos</h2>
-      <p>Not recorded yet. The 2-minute pitch and the 3-minute technical walkthrough will be embedded here, served from this site.</p>
+      <p>
+        The 1:39 demo is posted on X:{' '}
+        <a href="https://x.com/gregwrites_yy/status/2133548057878827480" rel="noreferrer noopener">
+          watch it on X
+        </a>
+        . It is a link, not an embed, so this page still makes no request to another site.
+      </p>
 
       <h2>1. Airplane-mode test</h2>
       <ol>

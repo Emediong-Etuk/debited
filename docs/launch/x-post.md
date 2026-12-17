@@ -17,7 +17,7 @@ Since 2018, the CBN has called it an abuse when a failed transfer isn't reversed
 
 **The clue is on your receipt**
 
-Every transfer has a 30-digit session ID:
+Every transfer between two different banks or apps has a 30-digit session ID:
 
 090405 230626180003 067844645188
 
