@@ -64,9 +64,13 @@ allowed for `self` for Paste and Copy.)
 ## Contacts (highest-risk data)
 
 A wrong address hands a victim to a thief. `scripts/check-data.mjs` (run in CI) refuses any contact without an
-https source URL on the institution's own domain, an email domain on that institution's allowlist, and a check
-date within 30 days. Contacts change in their own commits. The UI shows the source link and check date beside
-every address. Until an address is verified, the app tells the user to use their bank's in-app support.
+https source URL on the institution's own domain, a check date within 30 days, and at least one channel: an
+email whose domain is on that institution's allowlist, an https complaint form on that same domain, or
+`"inApp": true` (the institution's own site says complaints go through its app). Forms hosted on another
+domain are refused. Contacts change in their own commits. The UI shows the source link and check date beside
+every channel. A form link opens in a new tab with `rel="noreferrer noopener"`; following a link is a
+navigation the user chooses, not a request the page makes, so the zero-third-party-request test is unchanged.
+Until a channel is verified, the app tells the user to use their bank's in-app support.
 
 ## Storage
 
