@@ -140,7 +140,7 @@ See [docs/TEST_REPORT.md](docs/TEST_REPORT.md) for every number, failure, device
   both fixed.
 - OCR on 220 synthetic SAMPLE receipts: 95.0% exact. 4 read all 30 digits wrong; none of them could be
   confirmed without a warning on screen. Real receipts: 9 from 4 apps (the owner's own). 4 carry a session ID;
-  all 4 decoded to the printed second, and 3 to the right bank. The 4th code is not on our list yet, so
+  all 4 decoded to the printed time, and 3 to the right bank. The 4th code is not on our list yet, so
   Debited said "unknown" instead of guessing. The other 5 have only the app's own transaction ID
   ([G1](docs/GATES.md)).
 - End-to-end at 360 px: 49 passed and 5 skipped by design across Chromium, WebKit and Firefox (CI), including
