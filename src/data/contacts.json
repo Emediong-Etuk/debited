@@ -9,12 +9,6 @@
     ],
     "090267": [
       "kuda.com"
-    ],
-    "100004": [
-      "opayweb.com"
-    ],
-    "100033": [
-      "palmpay.com"
     ]
   },
   "contacts": [
@@ -41,22 +35,6 @@
       "email": "help@kuda.com",
       "label": "Help",
       "sourceUrl": "https://kuda.com/contact/",
-      "checked": "2026-12-17"
-    },
-    {
-      "code": "100004",
-      "name": "OPay",
-      "formUrl": "https://opayweb.com/report",
-      "label": "Report form",
-      "sourceUrl": "https://opayweb.com/report",
-      "checked": "2026-12-17"
-    },
-    {
-      "code": "100033",
-      "name": "PalmPay",
-      "formUrl": "https://palmpay.com/company/contact",
-      "label": "Contact form",
-      "sourceUrl": "https://palmpay.com/company/contact",
       "checked": "2026-12-17"
     }
   ]
