@@ -11,8 +11,8 @@ version where it doesn't. Every number is backed by a file in this repo or a pub
 **1. Project name**
 Debited
 
-**2. One-line description**
-Debited reads the 30-digit session ID on a Nigerian bank transfer receipt, shows which bank sent it and the exact second, and writes the complaint when the CBN's 24-hour reversal deadline has passed.
+**2. One-line description** (120 characters max; this is 113)
+Reads the 30-digit ID on a Nigerian transfer receipt and writes the complaint when your bank misses its deadline.
 
 **3. What it does and how you built it**
 When a transfer says "Debited" but never arrives, the CBN gives the bank 24 hours to reverse it. Debited reads the receipt (photo, PDF or text) on your phone. You confirm the 30 digits, say whether you sent or are expecting the money, and it tells you which deadline has passed. Then it writes the complaint to the right bank with the CBN rule quoted. You send it yourself.
