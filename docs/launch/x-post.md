@@ -35,7 +35,7 @@ No server, no sign-up. Your receipt never leaves your phone. It never asks for y
 
 **Honest numbers**
 
-365 automated tests. 95% read exactly right on 220 sample receipts. Only 4 of my own 9 receipts had a session ID. All 4 decoded to the right time, and 3 to the right bank. The 4th bank isn't on my list yet, so Debited said "unknown" instead of guessing.
+365 automated tests. 95% read exactly right on 220 sample receipts. Only 5 of my own 10 receipts, from 5 apps, had a session ID. All 5 decoded to the right time, and 4 to the right bank. The other bank isn't on my list yet, so Debited said "unknown" instead of guessing.
 
 Real users: zero so far. Be the first.
 
@@ -63,7 +63,7 @@ github.com/Emediong-Etuk/debited
 |---|---|
 | 365 automated tests | `npm run check`; CI matrix in `.github/workflows/ci.yml` |
 | 95% exact on 220 sample receipts | [`evidence/ocr/synthetic-run2.json`](../../evidence/ocr/synthetic-run2.json) (209 of 220) |
-| 9 of the owner's receipts from 4 apps; 4 with a session ID; all 4 times right, 3 banks right, 1 code unknown | [docs/GATES.md](../GATES.md), G1 |
+| 10 of the owner's receipts from 5 apps; 5 with a session ID; all 5 times right, 4 banks right, 1 code unknown | [docs/GATES.md](../GATES.md), G1 |
 | The example session ID | Monnify's public API docs (also decoded on [/proof](https://debited.pages.dev/proof)) |
 
 ## Before you post

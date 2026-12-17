@@ -92,7 +92,7 @@ What I've tested, honestly:
 
 • 365 automated tests, in 4 time zones
 • 220 sample receipts: 95% read exactly right
-• 9 of my receipts: only 4 had a session ID. All 4 got the time right; 1 bank showed "unknown"
+• 10 of my receipts: only 5 had a session ID. All 5 got the time right; 1 bank showed "unknown"
 
 Real users so far: zero. That's why I'm posting this.
 
@@ -149,7 +149,7 @@ github.com/Emediong-Etuk/debited
 |---|---|
 | 365 automated tests in 4 time zones | `npm run check`; CI matrix in `.github/workflows/ci.yml` |
 | 95% exact on 220 sample receipts | [`evidence/ocr/synthetic-run2.json`](../../evidence/ocr/synthetic-run2.json) (209 of 220) |
-| 9 of the owner's receipts from 4 apps; 4 with a session ID; all 4 times right, 3 banks right, 1 code unknown | [docs/GATES.md](../GATES.md), G1 |
+| 10 of the owner's receipts from 5 apps; 5 with a session ID; all 5 times right, 4 banks right, 1 code unknown | [docs/GATES.md](../GATES.md), G1 |
 | 3 verified bank contacts | [`src/data/contacts.json`](../../src/data/contacts.json), screenshots in [`evidence/contacts/`](../../evidence/contacts/) |
 | No server, works offline, removes PINs | [docs/SECURITY.md](../SECURITY.md); tests `offline.spec.ts` and "hostile text is shown as text, and PINs are dropped" |
 | The example session ID | Monnify's public API documentation (also decoded live on [/proof](https://debited.pages.dev/proof)) |
