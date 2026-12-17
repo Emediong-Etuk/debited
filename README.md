@@ -8,7 +8,8 @@
 exact second, tells you which deadline has passed, and opens a finished complaint to the right bank.**
 
 - **Live:** https://debited.pages.dev ([try the sample](https://debited.pages.dev/?sample=1), [take the tour](https://debited.pages.dev/?tour=1), [proof](https://debited.pages.dev/proof))
-- **2-minute video:** not recorded yet. It will be linked here and on `/proof`.
+- **Demo video (1:39), posted on X:** https://x.com/gregwrites_yy/status/2133548057878827480 (#zurahack, @zura_hack). Script and timings:
+  [docs/video/demo.md](docs/video/demo.md).
 
 Built for Zura Hack: Beta Edition, Track 2 (Fintech and payments), 16–20 December 2026.
 
