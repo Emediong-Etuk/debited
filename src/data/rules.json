@@ -1,5 +1,5 @@
 {
-  "$comment": "Every rule shown in the product. 'verification' is 'primary' only once the text has been read on cbn.gov.ng and quoted word for word; until then it is 'secondary' and the UI says so. Draft (exposure) documents are never listed here.",
+  "$comment": "Every rule shown in the product. 'verification' is 'primary' only once the text has been read in the CBN's own document and 'quote' holds it word for word; until then it is 'secondary' and the UI says so. The copy read is in evidence/cbn-regulation/ with its SHA-256. Draft (exposure) documents are never listed here.",
   "rules": [
     {
       "id": "nip-reversal-24h",
@@ -7,13 +7,18 @@
       "instrument": "Regulation on Instant (Inter-bank) Electronic Funds Transfer Services in Nigeria",
       "issuer": "Central Bank of Nigeria",
       "section": "s.11, item 1",
+      "circular": "BPS/DIR/GEN/CIR/05/011, 13 September 2018",
       "effective": "2018-10-02",
-      "summary": "On complaint by the sender or beneficiary, a failed NIP transaction not reversed into the customer's account within 24 hours attracts a sanction of ₦10,000 per item on the bank.",
+      "quote": "A failed NIP transaction not reversed into customer's account within 24 hours",
+      "summary": "Section 11 lists, as an abuse monitored on complaints of the sender and/or beneficiary, a failed NIP transaction not reversed into the customer's account within 24 hours. The sanction is N10,000.00 per item, on the bank.",
       "penaltyNote": "The ₦10,000 is a sanction on the bank. It is not compensation paid to you.",
       "source": "https://www.cbn.gov.ng/Out/2018/BPSD/Regulation%20on%20Instant%20Payment.pdf",
-      "verification": "secondary",
-      "secondarySources": ["https://www.proshare.co/articles/cbn-releases-circular-on-the-regulations-on-instant-electronic-funds-transfer-services-in-nigeria", "https://www.thisdaylive.com/2018/09/18/cbn-announces-fines-for-failed-transaction-reversals-others/"],
-      "checked": "2026-12-16"
+      "verification": "primary",
+      "secondarySources": [
+        "https://www.proshare.co/articles/cbn-releases-circular-on-the-regulations-on-instant-electronic-funds-transfer-services-in-nigeria",
+        "https://www.thisdaylive.com/2018/09/18/cbn-announces-fines-for-failed-transaction-reversals-others/"
+      ],
+      "checked": "2026-12-17"
     },
     {
       "id": "nip-credit-4min",
@@ -21,13 +26,17 @@
       "instrument": "Regulation on Instant (Inter-bank) Electronic Funds Transfer Services in Nigeria",
       "issuer": "Central Bank of Nigeria",
       "section": "s.11, item 2",
+      "circular": "BPS/DIR/GEN/CIR/05/011, 13 September 2018",
       "effective": "2018-10-02",
-      "summary": "On complaint by the sender or beneficiary, delayed application of an inward NIP transfer to the beneficiary's account beyond 4 minutes attracts a sanction of ₦10,000 per item on the bank.",
+      "quote": "Delayed application of inward NIP into beneficiary's accounts beyond 4 minutes.",
+      "summary": "Section 11 lists, as an abuse monitored on complaints of the sender and/or beneficiary, delayed application of an inward NIP transfer to the beneficiary's account beyond 4 minutes. The sanction is N10,000.00 per item, on the bank.",
       "penaltyNote": "The ₦10,000 is a sanction on the bank. It is not compensation paid to you.",
       "source": "https://www.cbn.gov.ng/Out/2018/BPSD/Regulation%20on%20Instant%20Payment.pdf",
-      "verification": "secondary",
-      "secondarySources": ["https://www.proshare.co/articles/cbn-releases-circular-on-the-regulations-on-instant-electronic-funds-transfer-services-in-nigeria"],
-      "checked": "2026-12-16"
+      "verification": "primary",
+      "secondarySources": [
+        "https://www.proshare.co/articles/cbn-releases-circular-on-the-regulations-on-instant-electronic-funds-transfer-services-in-nigeria"
+      ],
+      "checked": "2026-12-17"
     },
     {
       "id": "nip-pending-24h",
@@ -35,12 +44,14 @@
       "instrument": "Regulation on Instant (Inter-bank) Electronic Funds Transfer Services in Nigeria",
       "issuer": "Central Bank of Nigeria",
       "section": "s.5.3(4)",
+      "circular": "BPS/DIR/GEN/CIR/05/011, 13 September 2018",
       "effective": "2018-10-02",
-      "summary": "A pending credit to the beneficiary must not exceed 24 hours.",
+      "quote": "where it is impracticable for the Receiving Entity to credit the customer's account within 60 seconds, due to security, system or other considerations, the Receiving Entity shall notify the Sending Entity, beneficiary and/or the EFT service provider(s) shall be notified of the issue with the assurance that pending credits will be applied as soon as the issue is resolved but not exceeding 24 hours;",
+      "summary": "Where the receiving bank cannot credit within 60 seconds, pending credits must be applied as soon as the issue is resolved, and within 24 hours at most.",
       "source": "https://www.cbn.gov.ng/Out/2018/BPSD/Regulation%20on%20Instant%20Payment.pdf",
-      "verification": "secondary",
+      "verification": "primary",
       "secondarySources": [],
-      "checked": "2026-12-16"
+      "checked": "2026-12-17"
     },
     {
       "id": "cbn-escalation",
