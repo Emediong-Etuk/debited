@@ -14,15 +14,26 @@ Built for Zura Hack: Beta Edition, Track 2 (Fintech and payments), 16–20 Decem
 
 ![The built-in SAMPLE case at 360 px: overdue status with the rule and its source, then the pink complaint copy](docs/screenshot.png)
 
-## Try it in 30 seconds
+## Judges, start here
 
-Open the site and tap **Try a sample**. It uses the NIP test code `999999` with a time 26 hours ago, so it is
-always "overdue by 2 hours". Everything is labelled SAMPLE, and its send buttons open nothing. Or paste this
-public test vector from Monnify's documentation:
+No account, wallet or key needed. Each step takes under a minute on a phone or a laptop.
 
-```
-090405230626180003067844645188
-```
+1. **Do:** open [debited.pages.dev/?sample=1](https://debited.pages.dev/?sample=1), tap **These match**, then
+   **I sent it**. **See:** "Overdue by 2 hours.", the CBN rule quoted word for word with its section and
+   source, and a pink complaint marked SAMPLE whose send buttons open nothing. (The sample uses the NIP test
+   code `999999` with a time 26 hours ago, so it is always 2 hours overdue.)
+2. **Do:** on the [home page](https://debited.pages.dev), tap **Paste**, paste this public
+   test ID from Monnify's documentation, `090405230626180003067844645188`, and tap **Read it**. **See:** Moniepoint Microfinance Bank,
+   Mon 26 Jun 2023, 18:00:03 WAT. No complaint exists until you tap **These match**.
+3. **Do:** paste `PIN: 1234` on one line and the same ID on the next. **See:** "We removed a PIN from what you
+   gave us", and the PIN is gone.
+4. **Do:** tap **Enter the details yourself**, then **Yes, the same bank or app**. **See:** an explanation that
+   the transfer does not go through NIP, a pointer to in-app support, and no complaint.
+5. **Do:** open [/proof](https://debited.pages.dev/proof). **See:** the public test IDs decoded live in your
+   browser, and the commit the site was built from.
+6. **Do:** run `npm run verify -- --url https://debited.pages.dev` from a clone. **See:** one PASS or FAIL per
+   line: the live files match a clean rebuild of that commit, plus the headers, the test IDs and the data
+   check.
 
 ## Why this only exists on NIP
 
@@ -102,11 +113,28 @@ npm run build && node scripts/serve.mjs dist
    [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which then runs this same check against
    the live site. A failed check fails the deploy run.
 
+## Try to break it
+
+Every row is a refusal the app makes, and each one has an automated test that runs on every push.
+
+| Try this | What happens | Test |
+|---|---|---|
+| Paste a PIN, OTP, BVN, NIN, password, card number or card security code | It is removed before anything is shown or saved, and the app says what it removed | `flows.spec.ts` "hostile text is shown as text, and PINs are dropped"; `complaint.test.ts`, `edges.test.ts` |
+| Paste HTML or a script | Shown as plain text, never run | same e2e test |
+| Put a line break and `Bcc: someone@…` into a field | Line breaks are flattened, so the email link gets no extra recipients | same e2e test; header-injection tests in `complaint.test.ts` |
+| Paste 29 digits, or 30 that are not a NIP ID | **These match** stays disabled, with the reason | "not a NIP ID, and too-short input, cannot be confirmed" |
+| Use an institution code we do not know | The time is still decoded; you pick your own bank; no address is guessed | "unknown code still shows the time…" |
+| Drop a fake image, a file over 10 MB, or a broken PDF | Refused with a plain message | "files: wrong type, oversize and malformed are refused politely" |
+| Ask for a complaint inside the 24 hours | Advises waiting, shows the time left, never says the time has passed | "inside 24 hours: advise waiting…" |
+| Try to send the SAMPLE | Nothing opens; the text says DO NOT SEND | "the sample can never send" |
+| Same bank or app on both sides | Says the NIP deadlines do not apply; writes no complaint | "manual path, same bank or app…" |
+| Make the page call another website | The browser blocks it (`connect-src 'self'`), and any e2e test that sees a request to another origin fails | the `guard()` in `flows.spec.ts`; `/proof` in `npm run verify` |
+
 ## Test results
 
-See [docs/TEST_REPORT.md](docs/TEST_REPORT.md) for every number, failure, device and date. In short (16 Dec):
+See [docs/TEST_REPORT.md](docs/TEST_REPORT.md) for every number, failure, device and date. In short (17 Dec):
 
-- 346 unit and property tests (10,000-run properties on the parser, deadlines and redaction), in four
+- 365 unit and property tests (10,000-run properties on the parser, deadlines and redaction), in four
   time zones.
 - Mutation score on `src/core`: 95.52% (Stryker). Writing tests for surviving mutants found two real bugs,
   both fixed.
@@ -114,8 +142,8 @@ See [docs/TEST_REPORT.md](docs/TEST_REPORT.md) for every number, failure, device
   confirmed without a warning on screen. Real receipts: 8 from 4 apps (the owner's own). 3 carry a session ID,
   and all 3 decoded to the right bank and time; the other 5 have only the app's own transaction ID
   ([G1](docs/GATES.md)).
-- End-to-end at 360 px: all pass in Chromium, WebKit and Firefox (CI), including offline OCR with zero
-  network responses (Chromium).
+- End-to-end at 360 px: 49 passed and 5 skipped by design across Chromium, WebKit and Firefox (CI), including
+  offline OCR with zero network responses (Chromium only).
 - First load: 123 KB of compressed JS; LCP 1.13 s under slow-4G emulation. Not yet measured on a real phone.
 
 ## Real-world results
@@ -172,6 +200,7 @@ bank app.
 - **Public data:** session-ID samples from Monnify's and 9jaPay's public API documentation; the CBN's
   instant-transfer regulation (the PDF in `evidence/cbn-regulation/`) and consumer complaint guide; news reports of the 2018 circular (ThisDay, Premium
   Times, Proshare) as secondary sources.
+- **License:** MIT, see [LICENSE](LICENSE).
 - **AI tools:** this project was built with Claude (Anthropic) through Claude Code, which wrote most of the code,
   tests and documents under the entrant's direction. The entrant set the product, reviewed the work, and
   supplies the real-world testing, receipts and voice.
