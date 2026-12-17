@@ -7,7 +7,7 @@ Each gate records the date, the evidence and the decision. A gate that cannot be
 
 ## G1. Do real receipts carry a readable session ID today?
 
-**Status: FAIL as written (17 Dec 2026): 4 of 9 receipts carry a session ID. All 4 decoded to the printed time; 3 named the right bank and the 4th (#9) showed an unknown code instead of guessing. Fallback applied; see the decision below. More receipts still wanted.**
+**Status: FAIL as written (17 Dec 2026): 10 receipts from 5 apps, so the app count is met, but only 5 of 10 carry a session ID (target 80 %). All 5 decoded to the printed time; 4 named the right bank and the 5th (#9) showed an unknown code instead of guessing. Fallback applied; see the decision below. More receipts still wanted.**
 
 Needed: at least 8 real receipts from at least 5 apps (OPay, PalmPay, Moniepoint, Kuda, GTBank, Access,
 First Bank, UBA, Zenith), the owner's own or shared with permission. Each will be decoded and its bank and
@@ -25,6 +25,7 @@ time compared with what the receipt prints. Results go in the table below and re
 | 7 | FirstBank | No | n/a | not reported | n/a | 9 Dec 2026 12:52 | n/a | n/a |
 | 8 | FairMoney | No | n/a | not reported | n/a | 26 Nov 2026 10:06:36 | n/a | n/a |
 | 9 | OPay (received) | Yes | Unknown (code 090693) | AWE MFB | 16 Dec 2026 13:49:55 | 16 Dec 2026 13:49:55 | 0 s | Time yes; bank unknown, not wrong |
+| 10 | PalmPay (sent) | Yes | PalmPay | OPay (the recipient's bank) | 16 Aug 2026 12:43:01 | 16 Aug 2026 12:43:01 | 0 s | Yes |
 
 Source: the owner, 16 Dec 2026, from the owner's own receipt screenshots, reported as app, whether a session ID was
 present, and the time. The screenshots themselves are not in the repo. Times are copied exactly as reported.
@@ -38,11 +39,17 @@ Debited has no entry for Grey or AWE MFB. The owner pasted the ID into Debited t
 links code 090693 to the name "AWE MFB"; that is a lead, not a source. The code goes into
 `institutions.json` only with an official source, and we do not record AWE MFB as Grey's bank.
 
+Note on #10 (added 17 Dec 2026, from the owner's answers): the owner sent the money from PalmPay to an
+account at OPay, so the receipt's printed bank is the recipient's. The session ID's code names the sending
+institution, and Debited showed PalmPay, the app the money left from. The owner reports the time Debited showed
+as the same as the receipt's.
+
 Note on #4: the FairMoney receipt prints two times: 09:28:33, when the sender was debited, and 09:28:36, when
 the receiver was credited.
 
-**Tally so far:** 9 receipts from 4 apps (target: 5 apps). 4 of 9 (44.4 %) carry a session ID: both Grey
-receipts and two of the three OPay receipts. Neither FirstBank receipt nor either FairMoney receipt does.
+**Tally so far:** 10 receipts from 5 apps (target met: 5 apps). 5 of 10 (50 %) carry a session ID: both Grey
+receipts, two of the three OPay receipts and the PalmPay receipt. Neither FirstBank receipt nor either
+FairMoney receipt does.
 
 **Questions asked 16 Dec, and the owner's answers the same day:**
 
@@ -53,9 +60,9 @@ receipts and two of the three OPay receipts. Neither FirstBank receipt nor eithe
 3. *For #2, #5 and #6, did the bank and time Debited showed agree with the receipt?* Yes, both, on all three.
 4. *Where do the times come from?* See the note on #4 above.
 
-**Result under the rule as written: FAIL.** 4 of 9 (44.4 %) carry an ID, against 80 %, and the receipts come
-from 4 apps, against 5. Every receipt with an ID decoded to the printed time (4 of 4, from 2 apps). 3 of 4 named
-the right bank; the 4th has a code not on Debited's list, which it showed as unknown. That is too few to
+**Result under the rule as written: FAIL.** 5 of 10 (50 %) carry an ID, against 80 %. The receipts now come
+from 5 apps, which meets that part. Every receipt with an ID decoded to the printed time (5 of 5, from 3 apps).
+4 of 5 named the right bank; the 4th has a code not on Debited's list, which it showed as unknown. That is too few to
 claim more.
 
 **Decision (16 Dec 2026).** The fallback says manual entry becomes the front door. The evidence says two
@@ -71,8 +78,8 @@ cover them at all, and a manual NIP complaint would be wrong for them. Following
 - When no session ID is found, the message no longer suggests the screenshot was the problem only; it says
   same-institution receipts usually have none.
 
-Still wanted: more receipts, from at least one more app, and especially transfers between two different
-institutions (GTBank, Access, Kuda, Moniepoint, PalmPay and so on).
+Still wanted: more receipts, especially transfers between two different institutions (GTBank, Access, Kuda,
+Moniepoint and so on).
 
 Pass: ≥ 80 % carry a 30-digit ID and every one decodes to the right bank within 5 minutes of the printed time.
 Fail: manual entry (bank, date, time, reference) becomes the front door, and decoding becomes the shortcut.
