@@ -23,7 +23,13 @@ const good = {
 };
 
 describe('contacts gate (scripts/check-data.mjs)', () => {
-  it('the shipped data passes', () => expect(run(JSON.parse(execFileSync('cat', ['src/data/contacts.json']).toString())).code).toBe(0));
+  // Freshness against the real date is CI's job (npm run check:data). Here: the shipped data is well-formed, judged on
+  // the day of its latest check.
+  it('the shipped data passes', () => {
+    const shipped = JSON.parse(execFileSync('cat', ['src/data/contacts.json']).toString()) as { contacts: { checked: string }[] };
+    const latest = shipped.contacts.map((c) => c.checked).sort().at(-1) ?? '2026-12-16';
+    expect(run(shipped, latest).code).toBe(0);
+  });
   it('a verified, fresh, same-domain contact passes', () => expect(run(good).code).toBe(0));
   it('an address sourced from a blog fails', () => {
     const r = run({ ...good, contacts: [{ ...good.contacts[0], sourceUrl: 'https://someblog.com/bank-emails' }] });

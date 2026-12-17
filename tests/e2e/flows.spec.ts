@@ -228,6 +228,30 @@ test('manual path, same bank or app: explain that the NIP deadlines do not apply
   await done();
 });
 
+test('verified channels: a form gets a copy-then-open button, an email fills the To: line, each with its source', async ({ page }) => {
+  const done = await guard(page);
+  await page.clock.install({ time: new Date('2026-12-17T12:00:00Z') });
+  await page.goto('/');
+  // Test vector, not a real transfer: OPay's institution code, sent 1 Dec 2026 10:22:03 Lagos time.
+  await pasteText(page, '100004261201102203000000000001');
+  await page.getByRole('button', { name: 'These match' }).click();
+  await page.getByRole('button', { name: /^I sent it/ }).click();
+  const form = page.getByRole('link', { name: /^Copy, then open .*form$/ });
+  await expect(form).toHaveAttribute('href', 'https://opayweb.com/report');
+  await expect(form).toHaveAttribute('rel', 'noreferrer noopener');
+  await expect(page.getByText(/Complaint form from/)).toContainText(/checked \d{4}-\d{2}-\d{2}/);
+  await expect(page.getByLabel('Complaint preview')).toContainText(/To: .*complaint form/);
+
+  await page.goto('/');
+  await pasteText(page, '090267261201102203000000000001'); // Kuda's code, same time
+  await page.getByRole('button', { name: 'These match' }).click();
+  await page.getByRole('button', { name: /^I sent it/ }).click();
+  await expect(page.getByLabel('Complaint preview')).toContainText('To: help@kuda.com');
+  await expect(page.getByText(/Address from/)).toContainText(/checked \d{4}-\d{2}-\d{2}/);
+  await expect(page.getByRole('link', { name: /^Copy, then open/ })).toHaveCount(0);
+  await done();
+});
+
 test('inside 24 hours: advise waiting, show time left, and never say the time has passed', async ({ page }) => {
   const done = await guard(page);
   await page.clock.install({ time: new Date('2026-12-16T10:00:00Z') }); // 11:00 in Lagos
