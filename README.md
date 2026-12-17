@@ -202,5 +202,6 @@ bank app.
   Times, Proshare) as secondary sources.
 - **License:** MIT, see [LICENSE](LICENSE).
 - **AI tools:** this project was built with Claude (Anthropic) through Claude Code, which wrote most of the code,
-  tests and documents under the entrant's direction. The entrant set the product, reviewed the work, and
+  tests and documents under the entrant's direction. The demo videos' voiceover is an AI voice from ElevenLabs
+  ("Chinedu – Clear Nigerian Explainer"), reading the script in [docs/video/demo.md](docs/video/demo.md). The entrant set the product, reviewed the work, and
   supplies the real-world testing, receipts and voice.

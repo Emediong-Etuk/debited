@@ -1,4 +1,7 @@
-# Airplane test clip: 20–30 seconds, for /proof
+# Airplane test clip on a real phone: 20–30 seconds, for /proof
+
+An automated version, recorded in a test browser, is described in [demo.md](demo.md) ("Offline test"). This
+clip is the same test filmed on a real phone in airplane mode, which is stronger evidence.
 
 One continuous take, no cuts, so a viewer can see that nothing was edited.
 
