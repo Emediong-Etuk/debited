@@ -19,7 +19,7 @@ if (!['demo', 'offline'].includes(which) || !outDir) {
 const narration = loadNarration();
 const lines = narration[which];
 const line = (id) => lines.find((l) => l.id === id);
-const PUBLIC_ID = '090405230626180003067844645188'; // Monnify's public documentation sample
+const PUBLIC_ID = '090405230626180003067844645188'; // sample from the project brief (credited to Monnify's docs; not found there on 17 Dec 2026)
 const RECEIPT = 'tests/fixtures/receipt-sample.png'; // synthetic, unbranded, watermarked SAMPLE
 
 rmSync(outDir, { recursive: true, force: true });

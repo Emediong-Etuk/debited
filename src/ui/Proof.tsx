@@ -8,10 +8,10 @@ import { CONTACTS } from '../data/contacts';
 declare const __COMMIT__: string;
 
 const VECTORS = [
-  { id: '090405230626180003067844645188', expect: 'Moniepoint, 26 Jun 2023 18:00:03', source: 'Monnify webhook docs, sample dated 2023-06-26' },
-  { id: '090405240513211816637369129129', expect: 'Moniepoint, 13 May 2024 21:18:16', source: 'Monnify docs (the sample prints 2023: same second, wrong year in the docs)' },
+  { id: '090405230626180003067844645188', expect: 'Moniepoint, 26 Jun 2023 18:00:03', source: 'Sample from the project brief, credited to Monnify\'s webhook docs. Not found there on 17 Dec 2026' },
+  { id: '090405240513211816637369129129', expect: 'Moniepoint, 13 May 2024 21:18:16', source: 'Sample from the project brief, credited to Monnify\'s docs (not re-checked). It prints 2023: same second, wrong year' },
   { id: '999999240226070016257381097481', expect: 'NIP test code, 26 Feb 2024 07:00:16', source: '9jaPay docs' },
-  { id: 'e6cV1smlpkwG38Cg6d5F9B2PRnIq5FqA', expect: 'Rejected: not a NIP ID', source: 'Monnify docs (transaction reference)' },
+  { id: 'e6cV1smlpkwG38Cg6d5F9B2PRnIq5FqA', expect: 'Rejected: not a NIP ID', source: 'Transaction reference from the project brief, credited to Monnify\'s docs (not re-checked)' },
 ];
 
 function decodeLine(id: string, now: number): string {

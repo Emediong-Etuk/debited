@@ -152,7 +152,7 @@ github.com/Emediong-Etuk/debited
 | 10 of the owner's receipts from 5 apps; 5 with a session ID; all 5 times right, 4 banks right, 1 code unknown | [docs/GATES.md](../GATES.md), G1 |
 | 3 verified bank contacts | [`src/data/contacts.json`](../../src/data/contacts.json), screenshots in [`evidence/contacts/`](../../evidence/contacts/) |
 | No server, works offline, removes PINs | [docs/SECURITY.md](../SECURITY.md); tests `offline.spec.ts` and "hostile text is shown as text, and PINs are dropped" |
-| The example session ID | Monnify's public API documentation (also decoded live on [/proof](https://debited.pages.dev/proof)) |
+| The example session ID | From the project brief, which credited Monnify's docs. **Correction, 17 Dec 2026:** the owner searched Monnify's webhook docs and did not find it, then edited the X post to drop the Monnify credit. It still decodes as shown (see [/proof](https://debited.pages.dev/proof)). |
 
 ## Before you post
 

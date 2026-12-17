@@ -194,9 +194,21 @@ Re-check by 16 Jan 2027: CI fails on any contact checked more than 30 days earli
 
 ---
 
+## Test vectors
+
+The sample session IDs used in tests, on `/proof` and in the demo came from the build brief, which credited
+them to Monnify's and 9jaPay's public API documentation. On 17 Dec 2026 the owner searched Monnify's webhook
+docs for `090405230626180003067844645188` and did not find it. Following the evidence, we no longer say it is
+from Monnify's docs: it is a sample from the brief, credited to Monnify, and not found there. It is also no
+longer listed as a source for code 090405 in `institutions.json`. The other Monnify sample, the Monnify
+transaction reference and the 9jaPay sample have not been re-checked.
+
+The owner edited the X post on 17 Dec 2026 to drop the Monnify credit. The demo video's voiceover still says
+"a public test ID from Monnify's documentation"; it was published before this check and cannot be edited.
+
 ## Network note
 
 Hosts needed for G2/G3: www.cbn.gov.ng, nibss-plc.com.ng, www.globusbank.com, and each bank's own domain.
 Creating a dedicated sandbox environment was refused on 16 Dec because the account is at its limit of
 10 personal environments. The owner can archive one in Settings → Environments, or verify these pages from
-his own browser and give us the URL and the text.
+their own browser and give us the URL and the text.
