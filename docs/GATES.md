@@ -7,7 +7,7 @@ Each gate records the date, the evidence and the decision. A gate that cannot be
 
 ## G1. Do real receipts carry a readable session ID today?
 
-**Status: FAIL as written (16 Dec 2026): 3 of 8 receipts carry a session ID. Every one of the 3 decoded correctly. Fallback applied; see the decision below. More receipts still wanted.**
+**Status: FAIL as written (17 Dec 2026): 4 of 9 receipts carry a session ID. The 3 checked in Debited all decoded correctly; #9 is not checked yet. Fallback applied; see the decision below. More receipts still wanted.**
 
 Needed: at least 8 real receipts from at least 5 apps (OPay, PalmPay, Moniepoint, Kuda, GTBank, Access,
 First Bank, UBA, Zenith), the owner's own or shared with permission. Each will be decoded and its bank and
@@ -24,16 +24,23 @@ time compared with what the receipt prints. Results go in the table below and re
 | 6 | Grey | Yes | matched (owner) | not reported | matched (owner) | 11 Dec 2026 20:09 | none reported | Yes |
 | 7 | FirstBank | No | n/a | not reported | n/a | 9 Dec 2026 12:52 | n/a | n/a |
 | 8 | FairMoney | No | n/a | not reported | n/a | 26 Nov 2026 10:06:36 | n/a | n/a |
+| 9 | OPay (received) | Yes | not checked yet | AWE MFB | not checked yet | 16 Dec 2026 13:49:55 | not checked yet | not checked yet |
 
 Source: the owner, 16 Dec 2026, from the owner's own receipt screenshots, reported as app, whether a session ID was
 present, and the time. The screenshots themselves are not in the repo. Times are copied exactly as reported.
 "Not reported" means the owner did not give that value; nothing has been filled in.
 
+Note on #9 (added 17 Dec 2026, from the owner's screenshot of the OPay receipt, with the session ID and
+transaction number covered): the receipt reads "Transfer from AWE MFB", and the printed bank above is copied
+from it. The owner says the money came from their Grey account and that the other account is not at OPay.
+Debited has no entry for Grey or AWE MFB, so for this ID it can only show an unknown code; the code and what
+Debited showed are still to come. We do not record AWE MFB as Grey's bank from this one receipt.
+
 Note on #4: the FairMoney receipt prints two times: 09:28:33, when the sender was debited, and 09:28:36, when
 the receiver was credited.
 
-**Tally so far:** 8 receipts from 4 apps (target: 5 apps). 3 of 8 (37.5 %) carry a session ID: both Grey
-receipts and one of the two OPay receipts. Neither FirstBank receipt nor either FairMoney receipt does.
+**Tally so far:** 9 receipts from 4 apps (target: 5 apps). 4 of 9 (44.4 %) carry a session ID: both Grey
+receipts and two of the three OPay receipts. Neither FirstBank receipt nor either FairMoney receipt does.
 
 **Questions asked 16 Dec, and the owner's answers the same day:**
 
@@ -44,9 +51,9 @@ receipts and one of the two OPay receipts. Neither FirstBank receipt nor either 
 3. *For #2, #5 and #6, did the bank and time Debited showed agree with the receipt?* Yes, both, on all three.
 4. *Where do the times come from?* See the note on #4 above.
 
-**Result under the rule as written: FAIL.** 3 of 8 (37.5 %) carry an ID, against 80 %, and the receipts come
-from 4 apps, against 5. Every receipt that did carry an ID decoded to the right bank and time (3 of 3, from 2
-apps); that is too few to claim more.
+**Result under the rule as written: FAIL.** 4 of 9 (44.4 %) carry an ID, against 80 %, and the receipts come
+from 4 apps, against 5. Every receipt checked in Debited decoded to the right bank and time (3 of 3, from 2
+apps; #9 not checked yet); that is too few to claim more.
 
 **Decision (16 Dec 2026).** The fallback says manual entry becomes the front door. The evidence says two
 things the rule did not foresee. First, reading was right every time an ID existed. Second, at least some
