@@ -15,7 +15,7 @@ served by `scripts/serve.mjs` with the production headers from `public/_headers`
 | Deadline boundaries | −1 s / exact / +1 s on each deadline | all | ✅ |
 | Mutation score, `src/core` (Stryker) | **95.52%** | ≥ 85% | ✅ (75.50% on the first run, see below) |
 | OCR, synthetic receipts (n = 220) | 209 exact (**95.0%**). Silent-wrong 4 (1.8%): **0** confirmable without a warning | report it | ✅ reported |
-| Real receipts (owner-checked) | 8 from 4 apps; 3 carry a session ID, all 3 decoded to the right bank and time | ≥ 8 from ≥ 5 apps, ≥ 80 % with an ID | ❌ **G1 fails as written**; see GATES.md |
+| Real receipts (owner-checked) | 10 from 5 apps; 5 carry a session ID; all 5 decoded to the printed time, 4 to the right bank, 1 code unknown (not on our list) | ≥ 8 from ≥ 5 apps, ≥ 80 % with an ID | ❌ **G1 fails as written**; see GATES.md |
 | Zero requests to other origins | 0 in every e2e test and in the 220-receipt benchmark | 0 | ✅ |
 | Offline (service worker + OCR) | passes in Chromium | passes | ✅ Chromium only |
 | e2e at 360 px, Chromium | 18 / 18 | all | ✅ |

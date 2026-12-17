@@ -139,8 +139,9 @@ See [docs/TEST_REPORT.md](docs/TEST_REPORT.md) for every number, failure, device
 - Mutation score on `src/core`: 95.52% (Stryker). Writing tests for surviving mutants found two real bugs,
   both fixed.
 - OCR on 220 synthetic SAMPLE receipts: 95.0% exact. 4 read all 30 digits wrong; none of them could be
-  confirmed without a warning on screen. Real receipts: 8 from 4 apps (the owner's own). 3 carry a session ID,
-  and all 3 decoded to the right bank and time; the other 5 have only the app's own transaction ID
+  confirmed without a warning on screen. Real receipts: 10 from 5 apps (the owner's own). 5 carry a session ID;
+  all 5 decoded to the printed time, and 4 to the right bank. One code is not on our list yet, so
+  Debited said "unknown" instead of guessing. The other 5 have only the app's own transaction ID
   ([G1](docs/GATES.md)).
 - End-to-end at 360 px: 49 passed and 5 skipped by design across Chromium, WebKit and Firefox (CI), including
   offline OCR with zero network responses (Chromium only).
@@ -174,7 +175,7 @@ The ₦10,000 is a sanction on the bank. It is not compensation to you, and Debi
   ID. We found no published NPS receipt format, so we do not guess one.
 - Payouts by payment companies can show a partner bank's code, so you confirm your own bank.
 - A transfer between two accounts at the same bank or app does not go over NIP and has no session ID. The NIP
-  deadlines do not cover it, so Debited says so and writes no complaint. In the owner's 8 real receipts, 5 had
+  deadlines do not cover it, so Debited says so and writes no complaint. In the owner's 10 real receipts, 5 had
   no session ID ([G1](docs/GATES.md)).
 - The rule's wording leaves open whether 24 hours runs from the failure or from the complaint. We show the time
   since the transfer and quote the rule.
